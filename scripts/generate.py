@@ -30,6 +30,7 @@ def main() -> None:
     body_roots = json.loads((ROOT / "data" / "body_roots.json").read_text())
     appearance_roots = json.loads((ROOT / "data" / "appearance_roots.json").read_text())
     setting_roots = json.loads((ROOT / "data" / "setting_roots.json").read_text())
+    aliases = json.loads((ROOT / "data" / "aliases.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -86,6 +87,7 @@ def main() -> None:
         "body_roots": body_roots,
         "appearance_roots": appearance_roots,
         "setting_roots": setting_roots,
+        "aliases": aliases,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

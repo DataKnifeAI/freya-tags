@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.
 | `{color}_{appearance}` | identity | `orange hair`, `black_eyes` |
 | `{color}_{setting}` | setting | `white background` |
 
-Last token `eyes` / `hair` / `skin` with a color is **identity**. Last token `background` with a color is **setting**. Unknown if nothing matches. Do not invent a role.
+Last token `eyes` / `hair` / `skin` with a color is **identity**. Last token `background` with a color is **setting**. `aliases` map spoken forms (`smirking`) onto matrix terms. Unknown if nothing matches. Do not invent a role.
 
 License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). No Harbor image.
 
