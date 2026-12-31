@@ -1,0 +1,49 @@
+{
+  "schema": "freya-slots/v1",
+  "slots": {
+    "lingerie": {
+      "slot": "outfit",
+      "source": "seed"
+    },
+    "underwear": {
+      "slot": "outfit",
+      "source": "seed"
+    },
+    "see-through": {
+      "slot": "outfit",
+      "source": "seed"
+    },
+    "dress": {
+      "slot": "outfit",
+      "source": "seed"
+    },
+    "navel": {
+      "slot": "body",
+      "source": "seed"
+    },
+    "nipples": {
+      "slot": "body",
+      "source": "seed"
+    },
+    "cowboy shot": {
+      "slot": "camera",
+      "source": "seed"
+    },
+    "looking at viewer": {
+      "slot": "camera",
+      "source": "seed"
+    },
+    "indoors": {
+      "slot": "setting",
+      "source": "seed"
+    },
+    "cyclops": {
+      "slot": "identity",
+      "source": "seed"
+    },
+    "masterpiece": {
+      "slot": "quality",
+      "source": "seed"
+    }
+  }
+}
