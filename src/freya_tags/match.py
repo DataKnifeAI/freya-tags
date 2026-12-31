@@ -102,4 +102,19 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         first = head.split(sep, 1)[0]
         if first in sizes and last in body_roots:
             return {"tag": raw, "role": "body", "source": "rule:size_body"}
+
+    colors = _set(payload, "colors")
+    appear = _set(payload, "appearance_roots")
+    words = raw.split()
+    if len(words) == 2 and _norm(words[0]) in colors and _norm(words[1]) in appear:
+        return {"tag": raw, "role": "identity", "source": "rule:color_appearance"}
+    for sep in ("_", "-"):
+        if sep not in unders:
+            continue
+        head, last = unders.rsplit(sep, 1)
+        if not head or not last:
+            continue
+        first = head.split(sep, 1)[0]
+        if first in colors and last in appear:
+            return {"tag": raw, "role": "identity", "source": "rule:color_appearance"}
     return {"tag": raw, "role": "unknown", "source": "miss"}

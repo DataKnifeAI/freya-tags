@@ -29,9 +29,16 @@ CASES = [
     ("rating-explicit", "quality"),
     ("large breasts", "body"),
     ("medium_breasts", "body"),
-    ("red_eyes", "unknown"),
+    ("orange hair", "identity"),
+    ("red_eyes", "identity"),
+    ("black_hair", "identity"),
+    ("1man", "count"),
+    ("male focus", "count"),
+    ("bulge", "body"),
+    ("night", "setting"),
+    ("absurdres", "quality"),
+    ("crop_top", "outfit"),
     ("white_background", "unknown"),
-    ("black_hair", "unknown"),
 ]
 
 

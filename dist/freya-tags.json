@@ -71,6 +71,11 @@
       "pattern": "{size}_{body}",
       "role": "body",
       "source": "rule:size_body"
+    },
+    {
+      "pattern": "{color}_{appearance}",
+      "role": "identity",
+      "source": "rule:color_appearance"
     }
   ],
   "rule_plain": [
@@ -78,6 +83,7 @@
     "{count}{subject} (1girl, 2girl, 3girls, 1boy) \u2192 count, not camera.",
     "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) \u2192 quality.",
     "{size}_{body_root} \u2192 body.",
+    "{color}_{appearance} (orange hair, black eyes) \u2192 identity.",
     "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
@@ -151,7 +157,9 @@
     "belt",
     "bracer",
     "tank top",
-    "tank_top"
+    "tank_top",
+    "crop top",
+    "crop_top"
   ],
   "not_garment_suffix": [
     "eyes",
@@ -182,7 +190,9 @@
     "boy",
     "boys",
     "other",
-    "others"
+    "others",
+    "man",
+    "men"
   ],
   "keys": [
     "score",
@@ -228,7 +238,12 @@
   "body_roots": [
     "breasts",
     "navel",
-    "midriff"
+    "midriff",
+    "pecs"
+  ],
+  "appearance_roots": [
+    "hair",
+    "eyes"
   ],
   "by_role": {
     "outfit": [
@@ -267,6 +282,8 @@
       "bracer",
       "tank top",
       "tank_top",
+      "crop top",
+      "crop_top",
       "formal",
       "cleavage"
     ],
@@ -276,7 +293,10 @@
       "areolae",
       "breasts",
       "collarbone",
-      "midriff"
+      "midriff",
+      "bulge",
+      "muscular",
+      "pecs"
     ],
     "camera": [
       "looking at viewer",
@@ -294,17 +314,34 @@
       "sitting",
       "standing",
       "smile",
+      "smirk",
       "arms at sides",
       "arms_at_sides",
       "leaning forward",
-      "leaning_forward"
+      "leaning_forward",
+      "dutch angle",
+      "dutch_angle",
+      "side view",
+      "side_view",
+      "on knees",
+      "on_knees",
+      "hands behind head",
+      "hands_behind_head",
+      "dynamic pose",
+      "dynamic_pose",
+      "depth of field",
+      "depth_of_field"
     ],
     "count": [
       "solo",
       "1girl",
       "1boy",
       "2girls",
-      "2boys"
+      "2boys",
+      "male focus",
+      "male_focus",
+      "males only",
+      "males_only"
     ],
     "setting": [
       "indoors",
@@ -312,7 +349,11 @@
       "bedroom",
       "balcony",
       "simple background",
-      "simple_background"
+      "simple_background",
+      "detailed background",
+      "detailed_background",
+      "night",
+      "window"
     ],
     "identity": [
       "cyclops",
@@ -321,9 +362,13 @@
       "one-eyed",
       "lipstick",
       "jewelry",
+      "earrings",
       "ponytail",
       "long hair",
-      "long_hair"
+      "long_hair",
+      "short hair",
+      "short_hair",
+      "lips"
     ],
     "quality": [
       "masterpiece",
@@ -336,7 +381,12 @@
       "low quality",
       "low_quality",
       "jpeg artifacts",
-      "jpeg_artifacts"
+      "jpeg_artifacts",
+      "absurdres",
+      "highres",
+      "newest",
+      "very aesthetic",
+      "very_aesthetic"
     ]
   }
 }

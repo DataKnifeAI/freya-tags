@@ -24,8 +24,9 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.
 | `{key}_{value}` / `{key}-{value}` | quality | `score_9`, `source_anime` |
 | `{color}_{garment}` / `*_{garment}` | outfit | `red_shirt`, `fuchsia_shirt` |
 | `{size}_{figure}` | body | size + figure term |
+| `{color}_{appearance}` | identity | `orange hair`, `black_eyes` |
 
-Last token `eyes` / `hair` / `background` is **not** outfit. Unknown if nothing matches. Do not invent a role.
+Last token `eyes` / `hair` with a color is **identity**. Last token `background` is **not** outfit. Unknown if nothing matches. Do not invent a role.
 
 License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). No Harbor image.
 
@@ -51,7 +52,7 @@ python3 scripts/lookup.py red_shirt
 ## Sources
 
 1. `data/by_role.json` — bare terms
-2. `data/colors.json`, `garment_roots.json`, `counts.json`, `subjects.json`, `keys.json`, `values.json`, `rules.json`
+2. `data/colors.json`, `garment_roots.json`, `counts.json`, `subjects.json`, `keys.json`, `values.json`, `appearance_roots.json`, `rules.json`
 3. `data/overrides.json` — small reviewed fixes
 
 Do not import Danbooru `character` / `copyright` tags or Civitai `trainedWords`.
