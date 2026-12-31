@@ -27,9 +27,12 @@ Missing tag → `unknown`. Do not invent a role.
 Rebuild after editing `data/`:
 
 ```
+python3 scripts/import_danbooru.py   # official JSON API, not HTML
 python3 scripts/generate.py
 python3 scripts/lookup.py lingerie
 ```
+
+Danbooru is queried with a named User-Agent and sleeps between pages. Outfit roles are **implication antecedents** of garment roots (`dress`, `underwear`, …). Camera/body/identity/quality stay a small seed. We do not scrape HTML or copy post prompts.
 
 ## Roles
 
@@ -46,8 +49,8 @@ python3 scripts/lookup.py lingerie
 ## Sources (priority)
 
 1. `data/overrides.json` — small reviewed fixes
-2. Generated import from public catalogs (Danbooru implications, later)
-3. Seed in `data/tags.json`
+2. `python3 scripts/import_danbooru.py` — Danbooru tag implications (clothes graph) + a small camera/body/quality/identity seed
+3. Remaining seed in `data/tags.json`
 
 LoRA `trainedWords` and Civitai community prompts stay **per-asset**. They are not this map.
 
