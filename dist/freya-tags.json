@@ -66,12 +66,18 @@
       "pattern": "*-{garment}",
       "role": "outfit",
       "source": "rule:suffix-garment"
+    },
+    {
+      "pattern": "{size}_{body}",
+      "role": "body",
+      "source": "rule:size_body"
     }
   ],
   "rule_plain": [
     "Exact string in by_role wins.",
     "{count}{subject} (1girl, 2girl, 3girls, 1boy) \u2192 count, not camera.",
     "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) \u2192 quality.",
+    "{size}_{body_root} \u2192 body.",
     "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
@@ -210,6 +216,20 @@
     "v3",
     "xl",
     "sdxl"
+  ],
+  "sizes": [
+    "large",
+    "medium",
+    "small",
+    "huge",
+    "big",
+    "tiny"
+  ],
+  "body_roots": [
+    "breasts",
+    "navel",
+    "cleavage",
+    "midriff"
   ],
   "by_role": {
     "outfit": [

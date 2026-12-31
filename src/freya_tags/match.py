@@ -87,4 +87,16 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         if first in colors:
             return {"tag": raw, "role": "outfit", "source": color_src}
         return {"tag": raw, "role": "outfit", "source": suffix_src}
+
+    sizes = _set(payload, "sizes")
+    body_roots = _set(payload, "body_roots")
+    for sep in ("_", "-"):
+        if sep not in unders:
+            continue
+        head, last = unders.rsplit(sep, 1)
+        if not head or not last:
+            continue
+        first = head.split(sep, 1)[0]
+        if first in sizes and last in body_roots:
+            return {"tag": raw, "role": "body", "source": "rule:size_body"}
     return {"tag": raw, "role": "unknown", "source": "miss"}
