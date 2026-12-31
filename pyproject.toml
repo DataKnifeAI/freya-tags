@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freya-tags"
+version = "0.1.0"
+description = "Tag-role matrix Freya pulls for the prompt classifier"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/DataKnifeAI/freya-tags"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402", "I001"]

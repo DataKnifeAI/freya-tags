@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from match import lookup  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
+from freya_tags.match import lookup
 
 
 def load_payload() -> dict:
