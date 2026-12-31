@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from match import lookup
+from freya_tags.match import lookup
 
 ROOT = Path(__file__).resolve().parents[1]
 

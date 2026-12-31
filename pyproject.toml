@@ -21,8 +21,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts"]
+pythonpath = ["src"]
 
 [tool.ruff]
 target-version = "py312"
-src = ["scripts", "tests"]
+src = ["src", "scripts", "tests"]
