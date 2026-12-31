@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/dist/freya-tags.js
 - `*_{garment}` if last token is a garment root → outfit
 - last token `eyes` / `hair` / `background` → not outfit
 
-Do not invent a role. LoRA/IP names are not in this file.
+License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). No Harbor image.
 
 Rebuild:
 
