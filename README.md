@@ -2,29 +2,27 @@
 
 Classifier **reference** for Danbooru-style prompt tags. Freya pulls a generated JSON; it does not grow a wardrobe list in `freya-api`.
 
-Not a live tagger. Request-conditional keep/drop still belongs in Freya (user line + slot pass). This file answers: *what slot is this tag?*
+Not a live tagger. Request-conditional keep/drop still belongs in Freya (user line + classifier). This file answers: **what is this tag for?** (its **role**)
 
 ## Pull (Freya)
 
-Generated map (cache it; pin a tag when we start releases):
-
 ```
-https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/dist/freya-slots.json
+https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/dist/freya-tags.json
 ```
 
 Shape:
 
 ```json
 {
-  "schema": "freya-slots/v1",
-  "slots": {
-    "lingerie": { "slot": "outfit", "source": "seed" },
-    "navel": { "slot": "body", "source": "seed" }
+  "schema": "freya-tags/v1",
+  "tags": {
+    "lingerie": { "role": "outfit", "source": "seed" },
+    "navel": { "role": "body", "source": "seed" }
   }
 }
 ```
 
-Missing tag → `unknown`. Do not invent a slot.
+Missing tag → `unknown`. Do not invent a role.
 
 Rebuild after editing `data/`:
 
@@ -33,9 +31,9 @@ python3 scripts/generate.py
 python3 scripts/lookup.py lingerie
 ```
 
-## Slots
+## Roles
 
-| Slot | Meaning |
+| Role | Meaning |
 |------|---------|
 | `outfit` | clothes, underwear, see-through |
 | `body` | anatomy |
@@ -49,7 +47,7 @@ python3 scripts/lookup.py lingerie
 
 1. `data/overrides.json` — small reviewed fixes
 2. Generated import from public catalogs (Danbooru implications, later)
-3. Seed in `data/slots.json`
+3. Seed in `data/tags.json`
 
 LoRA `trainedWords` and Civitai community prompts stay **per-asset**. They are not this map.
 

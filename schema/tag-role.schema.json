@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/DataKnifeAI/tag-slots/main/schema/tag-slot.schema.json",
-  "title": "tag-slots map",
+  "$id": "https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/schema/tag-role.schema.json",
+  "title": "freya-tags map",
   "type": "object",
   "additionalProperties": {
     "type": "object",
-    "required": ["slot", "source"],
+    "required": ["role", "source"],
     "properties": {
-      "slot": {
+      "role": {
         "type": "string",
         "enum": ["outfit", "body", "camera", "setting", "identity", "quality", "unknown"]
       },

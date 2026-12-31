@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look up a tag in data/slots.json (overrides win)."""
+"""Look up a tag in data/tags.json (overrides win)."""
 from __future__ import annotations
 
 import json
@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load() -> dict:
-    slots = json.loads((ROOT / "data" / "slots.json").read_text())
+    tags = json.loads((ROOT / "data" / "tags.json").read_text())
     overrides = json.loads((ROOT / "data" / "overrides.json").read_text())
-    slots.update(overrides)
-    return slots
+    tags.update(overrides)
+    return tags
 
 
 def main(argv: list[str]) -> int:
@@ -23,7 +23,7 @@ def main(argv: list[str]) -> int:
     tag = argv[1].strip().lower()
     hit = load().get(tag)
     if not hit:
-        print(json.dumps({"tag": tag, "slot": "unknown", "source": "miss"}))
+        print(json.dumps({"tag": tag, "role": "unknown", "source": "miss"}))
         return 0
     print(json.dumps({"tag": tag, **hit}))
     return 0
