@@ -53,5 +53,10 @@
     "pattern": "*-{garment}",
     "role": "outfit",
     "source": "rule:suffix-garment"
+  },
+  {
+    "pattern": "{size}_{body}",
+    "role": "body",
+    "source": "rule:size_body"
   }
 ]

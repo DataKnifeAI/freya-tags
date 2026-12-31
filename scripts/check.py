@@ -26,6 +26,8 @@ CASES = [
     ("lipstick", "identity"),
     ("score_9", "quality"),
     ("rating-explicit", "quality"),
+    ("large breasts", "body"),
+    ("medium_breasts", "body"),
     ("red_eyes", "unknown"),
     ("white_background", "unknown"),
     ("black_hair", "unknown"),

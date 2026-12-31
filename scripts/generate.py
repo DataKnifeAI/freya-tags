@@ -26,6 +26,8 @@ def main() -> None:
     subjects = json.loads((ROOT / "data" / "subjects.json").read_text())
     key_names = json.loads((ROOT / "data" / "keys.json").read_text())
     values = json.loads((ROOT / "data" / "values.json").read_text())
+    sizes = json.loads((ROOT / "data" / "sizes.json").read_text())
+    body_roots = json.loads((ROOT / "data" / "body_roots.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -62,6 +64,7 @@ def main() -> None:
             "Exact string in by_role wins.",
             "{count}{subject} (1girl, 2girl, 3girls, 1boy) → count, not camera.",
             "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) → quality.",
+            "{size}_{body_root} → body.",
             "{color}_{garment_root} and {color}-{garment_root} → outfit.",
             "Last token after _ or - is a garment_root → outfit.",
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
@@ -74,6 +77,8 @@ def main() -> None:
         "subjects": subjects,
         "keys": key_names,
         "values": values,
+        "sizes": sizes,
+        "body_roots": body_roots,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
