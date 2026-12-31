@@ -228,7 +228,6 @@
   "body_roots": [
     "breasts",
     "navel",
-    "cleavage",
     "midriff"
   ],
   "by_role": {
@@ -267,7 +266,9 @@
       "belt",
       "bracer",
       "tank top",
-      "tank_top"
+      "tank_top",
+      "formal",
+      "cleavage"
     ],
     "body": [
       "navel",
@@ -275,8 +276,7 @@
       "areolae",
       "breasts",
       "collarbone",
-      "midriff",
-      "cleavage"
+      "midriff"
     ],
     "camera": [
       "looking at viewer",
