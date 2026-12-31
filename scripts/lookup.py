@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look up a tag: exact map, then color/garment combine rules."""
+"""Look up a tag against dist/freya-tags.json (compact rule matrix)."""
 from __future__ import annotations
 
 import json
@@ -13,16 +13,9 @@ from match import lookup  # noqa: E402
 
 def load_payload() -> dict:
     dist = ROOT / "dist" / "freya-tags.json"
-    if dist.is_file():
-        return json.loads(dist.read_text())
-    tags = json.loads((ROOT / "data" / "tags.json").read_text())
-    tags.update(json.loads((ROOT / "data" / "overrides.json").read_text()))
-    return {
-        "tags": tags,
-        "colors": json.loads((ROOT / "data" / "colors.json").read_text()),
-        "garment_roots": json.loads((ROOT / "data" / "garment_roots.json").read_text()),
-        "rules": json.loads((ROOT / "data" / "rules.json").read_text()),
-    }
+    if not dist.is_file():
+        raise SystemExit("run scripts/generate.py first")
+    return json.loads(dist.read_text())
 
 
 def main(argv: list[str]) -> int:

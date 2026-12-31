@@ -1,4 +1,4 @@
-"""Exact tag map, then combine rules (color+garment, suffix garment)."""
+"""Exact by_role, then color/garment combine rules."""
 from __future__ import annotations
 
 from typing import Any
@@ -8,47 +8,46 @@ def _norm(tag: str) -> str:
     return tag.strip().lower().replace(" ", "_")
 
 
-def _garment_roots(payload: dict[str, Any]) -> set[str]:
-    roots = payload.get("garment_roots") or []
-    return {_norm(g) for g in roots}
-
-
-def _colors(payload: dict[str, Any]) -> set[str]:
-    return {_norm(c) for c in (payload.get("colors") or [])}
-
-
-def _split_last(norm: str, sep: str) -> tuple[str, str] | None:
-    if sep not in norm:
-        return None
-    head, last = norm.rsplit(sep, 1)
-    if not head or not last:
-        return None
-    return head, last
+def _index(payload: dict[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for role, names in (payload.get("by_role") or {}).items():
+        for name in names:
+            out[name.lower()] = role
+            out[_norm(name)] = role
+            out[name.lower().replace("_", " ")] = role
+    tags = payload.get("tags") or {}
+    for name, meta in tags.items():
+        if isinstance(meta, dict) and meta.get("role"):
+            out[name.lower()] = meta["role"]
+    return out
 
 
 def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     raw = tag.strip().lower()
-    tags = payload.get("tags") or {}
-    if raw in tags:
-        return {"tag": raw, **tags[raw]}
-    unders = raw.replace(" ", "_")
-    if unders in tags:
-        return {"tag": raw, **tags[unders]}
+    idx = _index(payload)
+    if raw in idx:
+        return {"tag": raw, "role": idx[raw], "source": "by_role"}
+    unders = _norm(raw)
+    if unders in idx:
+        return {"tag": raw, "role": idx[unders], "source": "by_role"}
     spaced = raw.replace("_", " ")
-    if spaced in tags:
-        return {"tag": raw, **tags[spaced]}
+    if spaced in idx:
+        return {"tag": raw, "role": idx[spaced], "source": "by_role"}
 
-    garments = _garment_roots(payload)
-    colors = _colors(payload)
-    norm = _norm(raw)
+    garments = {_norm(g) for g in (payload.get("garment_roots") or [])}
+    colors = {_norm(c) for c in (payload.get("colors") or [])}
+    blocked = {_norm(c) for c in (payload.get("not_garment_suffix") or [])}
     for sep, color_src, suffix_src in (
         ("_", "rule:color_garment", "rule:suffix_garment"),
         ("-", "rule:color-garment", "rule:suffix-garment"),
     ):
-        parts = _split_last(norm, sep)
-        if not parts:
+        if sep not in unders:
             continue
-        head, last = parts
+        head, last = unders.rsplit(sep, 1)
+        if not head or not last:
+            continue
+        if last in blocked:
+            continue
         if last not in garments:
             continue
         first = head.split(sep, 1)[0]

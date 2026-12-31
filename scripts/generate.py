@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge seed + overrides + combine rules into dist/freya-tags.json."""
+"""Build a compact role matrix for the Freya LLM classifier to pull."""
 from __future__ import annotations
 
 import json
@@ -9,25 +9,66 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist" / "freya-tags.json"
 
 
+def variants(name: str) -> list[str]:
+    n = name.strip().lower()
+    out = {n, n.replace("_", " "), n.replace(" ", "_")}
+    return sorted(x for x in out if x)
+
+
 def main() -> None:
-    tags = json.loads((ROOT / "data" / "tags.json").read_text())
+    by_role = json.loads((ROOT / "data" / "by_role.json").read_text())
     overrides = json.loads((ROOT / "data" / "overrides.json").read_text())
     colors = json.loads((ROOT / "data" / "colors.json").read_text())
     garment_roots = json.loads((ROOT / "data" / "garment_roots.json").read_text())
     rules = json.loads((ROOT / "data" / "rules.json").read_text())
-    if not isinstance(tags, dict) or not isinstance(overrides, dict):
-        raise SystemExit("tags/overrides must be objects")
-    tags.update(overrides)
+    not_suffix = json.loads((ROOT / "data" / "not_garment_suffix.json").read_text())
+    compact: dict[str, list[str]] = {}
+    for role, names in by_role.items():
+        keys: list[str] = []
+        seen: set[str] = set()
+        for name in names:
+            for v in variants(name):
+                if v not in seen:
+                    seen.add(v)
+                    keys.append(v)
+        compact[role] = keys
+    for tag, meta in overrides.items():
+        role = meta.get("role") if isinstance(meta, dict) else None
+        if not role:
+            continue
+        compact.setdefault(role, [])
+        for v in variants(tag):
+            if v not in compact[role]:
+                compact[role].append(v)
     payload = {
         "schema": "freya-tags/v1",
-        "tags": tags,
+        "for": "LLM tag-role classifier. One role per tag. Do not invent roles. LoRA/IP names are not in this file.",
+        "roles": {
+            "outfit": "clothes, underwear, see-through",
+            "body": "anatomy",
+            "camera": "framing, pose, count",
+            "setting": "place / time / weather",
+            "identity": "generic character marks, not a named IP",
+            "quality": "masterpiece / score fluff",
+            "unknown": "no match",
+        },
+        "rules": rules,
+        "rule_plain": [
+            "Exact string in by_role wins.",
+            "{color}_{garment_root} and {color}-{garment_root} → outfit.",
+            "Last token after _ or - is a garment_root → outfit.",
+            "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
+            "Else unknown. Request-conditional keep/drop is Freya's job, not this file.",
+        ],
         "colors": colors,
         "garment_roots": garment_roots,
-        "rules": rules,
+        "not_garment_suffix": not_suffix,
+        "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, indent=2, sort_keys=False) + "\n")
-    print(f"wrote {OUT} ({len(tags)} tags, {len(colors)} colors, {len(garment_roots)} garment roots)")
+    OUT.write_text(json.dumps(payload, indent=2) + "\n")
+    n = sum(len(v) for v in compact.values())
+    print(f"wrote {OUT} ({n} bare terms, {len(colors)} colors, {len(garment_roots)} garment roots)")
 
 
 if __name__ == "__main__":
