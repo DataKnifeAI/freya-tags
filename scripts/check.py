@@ -38,7 +38,11 @@ CASES = [
     ("night", "setting"),
     ("absurdres", "quality"),
     ("crop_top", "outfit"),
-    ("white_background", "unknown"),
+    ("blonde hair", "identity"),
+    ("grey skin", "identity"),
+    ("white_background", "setting"),
+    ("wide hips", "body"),
+    ("long sleeves", "outfit"),
 ]
 
 
