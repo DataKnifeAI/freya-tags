@@ -48,6 +48,9 @@ def payload():
         ("white_background", "setting"),
         ("wide hips", "body"),
         ("long sleeves", "outfit"),
+        ("kissing", "act"),
+        ("sex", "act"),
+        ("on back", "act"),
     ],
 )
 def test_lookup_role(payload, tag, want):

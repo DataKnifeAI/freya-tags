@@ -43,6 +43,9 @@ CASES = [
     ("white_background", "setting"),
     ("wide hips", "body"),
     ("long sleeves", "outfit"),
+    ("kissing", "act"),
+    ("sex", "act"),
+    ("on back", "act"),
 ]
 
 

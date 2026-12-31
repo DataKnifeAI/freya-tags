@@ -43,7 +43,8 @@ python3 scripts/lookup.py red_shirt
 |------|---------|
 | `outfit` | clothing and accessories |
 | `body` | figure / anatomy terms |
-| `camera` | framing, angle, pose |
+| `camera` | framing, angle |
+| `act` | what people are doing (kiss, hug, a position) |
 | `count` | how many people |
 | `setting` | place / time / weather |
 | `identity` | generic marks, not a named IP |
