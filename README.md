@@ -12,6 +12,8 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/dist/freya-tags.js
 
 `by_role` lists **bare terms**. Combine with `colors`, `garment_roots`, and `rules`:
 
+- `{count}{noun}` → camera (`1girl`, `2girl`, `3girls`, `1boy`)
+- `{control}_{version}` / `{control}-{version}` / `{version}{control}` → quality (`score_9`, `rating-explicit`)
 - `{color}_{garment}` / `{color}-{garment}` → outfit
 - `*_{garment}` if last token is a garment root → outfit
 - last token `eyes` / `hair` / `background` → not outfit

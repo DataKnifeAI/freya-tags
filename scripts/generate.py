@@ -22,6 +22,10 @@ def main() -> None:
     garment_roots = json.loads((ROOT / "data" / "garment_roots.json").read_text())
     rules = json.loads((ROOT / "data" / "rules.json").read_text())
     not_suffix = json.loads((ROOT / "data" / "not_garment_suffix.json").read_text())
+    counts = json.loads((ROOT / "data" / "counts.json").read_text())
+    count_nouns = json.loads((ROOT / "data" / "count_nouns.json").read_text())
+    controls = json.loads((ROOT / "data" / "controls.json").read_text())
+    versions = json.loads((ROOT / "data" / "versions.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         keys: list[str] = []
@@ -55,6 +59,8 @@ def main() -> None:
         "rules": rules,
         "rule_plain": [
             "Exact string in by_role wins.",
+            "{count}{noun} (1girl, 2girls, 3girls, 2boy) → camera.",
+            "{control}_{version} / {control}-{version} / {version}{control} (score_9, rating-explicit, v2score) → quality.",
             "{color}_{garment_root} and {color}-{garment_root} → outfit.",
             "Last token after _ or - is a garment_root → outfit.",
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
@@ -63,6 +69,10 @@ def main() -> None:
         "colors": colors,
         "garment_roots": garment_roots,
         "not_garment_suffix": not_suffix,
+        "counts": counts,
+        "count_nouns": count_nouns,
+        "controls": controls,
+        "versions": versions,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -12,6 +12,41 @@
   },
   "rules": [
     {
+      "pattern": "{count}{noun}",
+      "role": "camera",
+      "source": "rule:count_noun"
+    },
+    {
+      "pattern": "{control}_{version}",
+      "role": "quality",
+      "source": "rule:control_version"
+    },
+    {
+      "pattern": "{control}-{version}",
+      "role": "quality",
+      "source": "rule:control-version"
+    },
+    {
+      "pattern": "{version}_{control}",
+      "role": "quality",
+      "source": "rule:version_control"
+    },
+    {
+      "pattern": "{version}-{control}",
+      "role": "quality",
+      "source": "rule:version-control"
+    },
+    {
+      "pattern": "{version}{control}",
+      "role": "quality",
+      "source": "rule:versioncontrol"
+    },
+    {
+      "pattern": "{control}{version}",
+      "role": "quality",
+      "source": "rule:controlversion"
+    },
+    {
       "pattern": "{color}_{garment}",
       "role": "outfit",
       "source": "rule:color_garment"
@@ -34,6 +69,8 @@
   ],
   "rule_plain": [
     "Exact string in by_role wins.",
+    "{count}{noun} (1girl, 2girls, 3girls, 2boy) \u2192 camera.",
+    "{control}_{version} / {control}-{version} / {version}{control} (score_9, rating-explicit, v2score) \u2192 quality.",
     "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
@@ -114,6 +151,61 @@
     "skin",
     "archive",
     "theme"
+  ],
+  "counts": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6+",
+    "7",
+    "8",
+    "9",
+    "multiple"
+  ],
+  "count_nouns": [
+    "girl",
+    "girls",
+    "boy",
+    "boys",
+    "other",
+    "others"
+  ],
+  "controls": [
+    "score",
+    "rating",
+    "source",
+    "clip"
+  ],
+  "versions": [
+    "9",
+    "8",
+    "7",
+    "6",
+    "5",
+    "4",
+    "8_up",
+    "7_up",
+    "6_up",
+    "5_up",
+    "4_up",
+    "explicit",
+    "sensitive",
+    "questionable",
+    "safe",
+    "nsfw",
+    "anime",
+    "pony",
+    "furry",
+    "cartoon",
+    "v1",
+    "v2",
+    "v3",
+    "xl",
+    "sdxl"
   ],
   "by_role": {
     "outfit": [

@@ -1,5 +1,40 @@
 [
   {
+    "pattern": "{count}{noun}",
+    "role": "camera",
+    "source": "rule:count_noun"
+  },
+  {
+    "pattern": "{control}_{version}",
+    "role": "quality",
+    "source": "rule:control_version"
+  },
+  {
+    "pattern": "{control}-{version}",
+    "role": "quality",
+    "source": "rule:control-version"
+  },
+  {
+    "pattern": "{version}_{control}",
+    "role": "quality",
+    "source": "rule:version_control"
+  },
+  {
+    "pattern": "{version}-{control}",
+    "role": "quality",
+    "source": "rule:version-control"
+  },
+  {
+    "pattern": "{version}{control}",
+    "role": "quality",
+    "source": "rule:versioncontrol"
+  },
+  {
+    "pattern": "{control}{version}",
+    "role": "quality",
+    "source": "rule:controlversion"
+  },
+  {
     "pattern": "{color}_{garment}",
     "role": "outfit",
     "source": "rule:color_garment"
