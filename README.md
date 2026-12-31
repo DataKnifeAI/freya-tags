@@ -1,58 +1,63 @@
 # freya-tags
 
-Classifier **reference** for Danbooru-style prompt tags. Freya pulls a **compact rule matrix** for the LLM — not a 2k-row tag dump.
+Compact **tag-role matrix** for Freya’s prompt classifier. Freya (or an LLM) pulls one JSON file and asks: **what is this tag for?**
 
-Not a live tagger. Request-conditional keep/drop still belongs in Freya. This file answers: **what is this tag for?** (its **role**)
+Not a live tagger. Keep/drop against the user’s request stays in Freya. Character names and LoRA activations stay **on the pin**, not in this map.
 
-## Pull (Freya / LLM)
+## Pull
 
 ```
 https://raw.githubusercontent.com/DataKnifeAI/freya-tags/main/dist/freya-tags.json
 ```
 
-`by_role` lists **bare terms**. Combine with `colors`, `garment_roots`, and `rules`:
+Pin a release tag when you need a frozen file:
 
-- `{count}{subject}` → **count** (`1girl`, `2girl`, `3girls`, `1boy`) — not camera
-- `{key}_{value}` / `{key}-{value}` / `{value}{key}` → quality (`score_9`, `rating-explicit`)
-- `{color}_{garment}` / `{color}-{garment}` → outfit
-- `*_{garment}` if last token is a garment root → outfit
-- last token `eyes` / `hair` / `background` → not outfit
+```
+https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.json
+```
+
+`by_role` lists **bare terms**. Combinators cover the rest:
+
+| Pattern | Role | Example |
+|---------|------|---------|
+| `{count}{subject}` | count | `1girl`, `2boys` |
+| `{key}_{value}` / `{key}-{value}` | quality | `score_9`, `source_anime` |
+| `{color}_{garment}` / `*_{garment}` | outfit | `red_shirt`, `fuchsia_shirt` |
+
+Last token `eyes` / `hair` / `background` is **not** outfit. Unknown if nothing matches. Do not invent a role.
 
 License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). No Harbor image.
-
-Rebuild:
 
 ```
 python3 scripts/generate.py
 python3 scripts/check.py
-python3 scripts/lookup.py fuchsia_shirt
+python3 scripts/lookup.py red_shirt
 ```
 
 ## Roles
 
 | Role | Meaning |
 |------|---------|
-| `outfit` | clothes, underwear, see-through |
-| `body` | anatomy |
+| `outfit` | clothing and accessories |
+| `body` | figure / anatomy terms |
 | `camera` | framing, angle, pose |
-| `count` | how many people (`1girl`, `solo`) |
+| `count` | how many people |
 | `setting` | place / time / weather |
 | `identity` | generic marks, not a named IP |
-| `quality` | masterpiece / score fluff |
+| `quality` | score / rating / source fluff |
 | `unknown` | no match |
 
 ## Sources
 
 1. `data/by_role.json` — bare terms
-2. `data/colors.json` + `data/garment_roots.json` + `data/rules.json`
+2. `data/colors.json`, `garment_roots.json`, `counts.json`, `subjects.json`, `keys.json`, `values.json`, `rules.json`
 3. `data/overrides.json` — small reviewed fixes
 
-LoRA **activation**, character names, and IP-specific look stay **on the pin**. Do not import Danbooru `character`/`copyright` tags or Civitai `trainedWords`.
+Do not import Danbooru `character` / `copyright` tags or Civitai `trainedWords`.
 
 ## What this is not
 
-- Not a MARK list inside `freya-api`
-- Not “nude this time” — that is the request
-- Not Most Reactions community pages
-- Not a character/IP bible — the LoRA is that source
-- Not a raw list of every `red_shirt`
+- Not a tag list inside `freya-api`
+- Not community image prompts
+- Not a character or IP bible — the LoRA is that source
+- Not a row for every `red_shirt` — that is a combinator
