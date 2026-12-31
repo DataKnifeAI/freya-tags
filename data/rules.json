@@ -63,5 +63,10 @@
     "pattern": "{color}_{appearance}",
     "role": "identity",
     "source": "rule:color_appearance"
+  },
+  {
+    "pattern": "{color}_{setting}",
+    "role": "setting",
+    "source": "rule:color_setting"
   }
 ]

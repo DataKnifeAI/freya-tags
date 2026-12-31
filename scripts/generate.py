@@ -29,6 +29,7 @@ def main() -> None:
     sizes = json.loads((ROOT / "data" / "sizes.json").read_text())
     body_roots = json.loads((ROOT / "data" / "body_roots.json").read_text())
     appearance_roots = json.loads((ROOT / "data" / "appearance_roots.json").read_text())
+    setting_roots = json.loads((ROOT / "data" / "setting_roots.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -67,6 +68,7 @@ def main() -> None:
             "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) → quality.",
             "{size}_{body_root} → body.",
             "{color}_{appearance} (orange hair, black eyes) → identity.",
+            "{color}_{setting_root} (white background) → setting.",
             "{color}_{garment_root} and {color}-{garment_root} → outfit.",
             "Last token after _ or - is a garment_root → outfit.",
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
@@ -82,6 +84,7 @@ def main() -> None:
         "sizes": sizes,
         "body_roots": body_roots,
         "appearance_roots": appearance_roots,
+        "setting_roots": setting_roots,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -36,7 +36,21 @@
     "tank top",
     "crop top",
     "formal",
-    "cleavage"
+    "cleavage",
+    "long sleeves",
+    "short sleeves",
+    "choker",
+    "thighhighs",
+    "hood",
+    "helmet",
+    "visor",
+    "bow",
+    "ribbon",
+    "necklace",
+    "cloak",
+    "miniskirt",
+    "bare shoulders",
+    "hair ribbon"
   ],
   "body": [
     "navel",
@@ -47,19 +61,29 @@
     "midriff",
     "bulge",
     "muscular",
-    "pecs"
+    "pecs",
+    "ass",
+    "sweat",
+    "curvy",
+    "wide hips",
+    "thick thighs",
+    "narrow waist",
+    "shiny skin"
   ],
   "camera": [
     "looking at viewer",
     "cowboy shot",
     "from behind",
     "from side",
+    "from above",
     "full body",
     "upper body",
     "sitting",
     "standing",
     "smile",
+    "smiling",
     "smirk",
+    "smug",
     "arms at sides",
     "leaning forward",
     "dutch angle",
@@ -67,7 +91,11 @@
     "on knees",
     "hands behind head",
     "dynamic pose",
-    "depth of field"
+    "depth of field",
+    "open mouth",
+    "head tilt",
+    "posing",
+    "one eye closed"
   ],
   "count": [
     "solo",
@@ -86,7 +114,9 @@
     "simple background",
     "detailed background",
     "night",
-    "window"
+    "window",
+    "white background",
+    "beach"
   ],
   "identity": [
     "cyclops",
@@ -99,7 +129,20 @@
     "ponytail",
     "long hair",
     "short hair",
-    "lips"
+    "lips",
+    "blush",
+    "bangs",
+    "braid",
+    "twintails",
+    "sidelocks",
+    "messy hair",
+    "hair ornament",
+    "hairclip",
+    "animal ears",
+    "mature female",
+    "anthro",
+    "furry",
+    "colored skin"
   ],
   "quality": [
     "masterpiece",
@@ -111,6 +154,16 @@
     "absurdres",
     "highres",
     "newest",
-    "very aesthetic"
+    "very aesthetic",
+    "anime screencap",
+    "anime screenshot",
+    "high quality",
+    "very detailed",
+    "8k",
+    "ultra-detailed",
+    "high resolution",
+    "intricate details",
+    "anime coloring",
+    "2d"
   ]
 }

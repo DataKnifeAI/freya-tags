@@ -76,6 +76,11 @@
       "pattern": "{color}_{appearance}",
       "role": "identity",
       "source": "rule:color_appearance"
+    },
+    {
+      "pattern": "{color}_{setting}",
+      "role": "setting",
+      "source": "rule:color_setting"
     }
   ],
   "rule_plain": [
@@ -84,6 +89,7 @@
     "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) \u2192 quality.",
     "{size}_{body_root} \u2192 body.",
     "{color}_{appearance} (orange hair, black eyes) \u2192 identity.",
+    "{color}_{setting_root} (white background) \u2192 setting.",
     "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
@@ -119,7 +125,8 @@
     "indigo",
     "crimson",
     "scarlet",
-    "turquoise"
+    "turquoise",
+    "blonde"
   ],
   "garment_roots": [
     "dress",
@@ -159,7 +166,18 @@
     "tank top",
     "tank_top",
     "crop top",
-    "crop_top"
+    "crop_top",
+    "sleeves",
+    "choker",
+    "thighhighs",
+    "hood",
+    "helmet",
+    "visor",
+    "bow",
+    "ribbon",
+    "necklace",
+    "cloak",
+    "miniskirt"
   ],
   "not_garment_suffix": [
     "eyes",
@@ -239,11 +257,18 @@
     "breasts",
     "navel",
     "midriff",
-    "pecs"
+    "pecs",
+    "hips",
+    "thighs",
+    "waist"
   ],
   "appearance_roots": [
     "hair",
-    "eyes"
+    "eyes",
+    "skin"
+  ],
+  "setting_roots": [
+    "background"
   ],
   "by_role": {
     "outfit": [
@@ -285,7 +310,25 @@
       "crop top",
       "crop_top",
       "formal",
-      "cleavage"
+      "cleavage",
+      "long sleeves",
+      "long_sleeves",
+      "short sleeves",
+      "short_sleeves",
+      "choker",
+      "thighhighs",
+      "hood",
+      "helmet",
+      "visor",
+      "bow",
+      "ribbon",
+      "necklace",
+      "cloak",
+      "miniskirt",
+      "bare shoulders",
+      "bare_shoulders",
+      "hair ribbon",
+      "hair_ribbon"
     ],
     "body": [
       "navel",
@@ -296,7 +339,18 @@
       "midriff",
       "bulge",
       "muscular",
-      "pecs"
+      "pecs",
+      "ass",
+      "sweat",
+      "curvy",
+      "wide hips",
+      "wide_hips",
+      "thick thighs",
+      "thick_thighs",
+      "narrow waist",
+      "narrow_waist",
+      "shiny skin",
+      "shiny_skin"
     ],
     "camera": [
       "looking at viewer",
@@ -307,6 +361,8 @@
       "from_behind",
       "from side",
       "from_side",
+      "from above",
+      "from_above",
       "full body",
       "full_body",
       "upper body",
@@ -314,7 +370,9 @@
       "sitting",
       "standing",
       "smile",
+      "smiling",
       "smirk",
+      "smug",
       "arms at sides",
       "arms_at_sides",
       "leaning forward",
@@ -330,7 +388,14 @@
       "dynamic pose",
       "dynamic_pose",
       "depth of field",
-      "depth_of_field"
+      "depth_of_field",
+      "open mouth",
+      "open_mouth",
+      "head tilt",
+      "head_tilt",
+      "posing",
+      "one eye closed",
+      "one_eye_closed"
     ],
     "count": [
       "solo",
@@ -353,7 +418,10 @@
       "detailed background",
       "detailed_background",
       "night",
-      "window"
+      "window",
+      "white background",
+      "white_background",
+      "beach"
     ],
     "identity": [
       "cyclops",
@@ -368,7 +436,25 @@
       "long_hair",
       "short hair",
       "short_hair",
-      "lips"
+      "lips",
+      "blush",
+      "bangs",
+      "braid",
+      "twintails",
+      "sidelocks",
+      "messy hair",
+      "messy_hair",
+      "hair ornament",
+      "hair_ornament",
+      "hairclip",
+      "animal ears",
+      "animal_ears",
+      "mature female",
+      "mature_female",
+      "anthro",
+      "furry",
+      "colored skin",
+      "colored_skin"
     ],
     "quality": [
       "masterpiece",
@@ -386,7 +472,24 @@
       "highres",
       "newest",
       "very aesthetic",
-      "very_aesthetic"
+      "very_aesthetic",
+      "anime screencap",
+      "anime_screencap",
+      "anime screenshot",
+      "anime_screenshot",
+      "high quality",
+      "high_quality",
+      "very detailed",
+      "very_detailed",
+      "8k",
+      "ultra-detailed",
+      "high resolution",
+      "high_resolution",
+      "intricate details",
+      "intricate_details",
+      "anime coloring",
+      "anime_coloring",
+      "2d"
     ]
   }
 }
