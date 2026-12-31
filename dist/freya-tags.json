@@ -1,49 +1,322 @@
 {
   "schema": "freya-tags/v1",
-  "tags": {
-    "lingerie": {
-      "role": "outfit",
-      "source": "seed"
+  "for": "LLM tag-role classifier. One role per tag. Do not invent roles. LoRA/IP names are not in this file.",
+  "roles": {
+    "outfit": "clothes, underwear, see-through",
+    "body": "anatomy",
+    "camera": "framing, angle, pose \u2014 not how many people",
+    "count": "how many people (1girl, 2boys, solo)",
+    "setting": "place / time / weather",
+    "identity": "generic character marks, not a named IP",
+    "quality": "masterpiece / score fluff",
+    "unknown": "no match"
+  },
+  "rules": [
+    {
+      "pattern": "{count}{subject}",
+      "role": "count",
+      "source": "rule:count_subject"
     },
-    "underwear": {
-      "role": "outfit",
-      "source": "seed"
-    },
-    "see-through": {
-      "role": "outfit",
-      "source": "seed"
-    },
-    "dress": {
-      "role": "outfit",
-      "source": "seed"
-    },
-    "navel": {
-      "role": "body",
-      "source": "seed"
-    },
-    "nipples": {
-      "role": "body",
-      "source": "seed"
-    },
-    "cowboy shot": {
-      "role": "camera",
-      "source": "seed"
-    },
-    "looking at viewer": {
-      "role": "camera",
-      "source": "seed"
-    },
-    "indoors": {
-      "role": "setting",
-      "source": "seed"
-    },
-    "cyclops": {
-      "role": "identity",
-      "source": "seed"
-    },
-    "masterpiece": {
+    {
+      "pattern": "{key}_{value}",
       "role": "quality",
-      "source": "seed"
+      "source": "rule:key_value"
+    },
+    {
+      "pattern": "{key}-{value}",
+      "role": "quality",
+      "source": "rule:key-value"
+    },
+    {
+      "pattern": "{value}_{key}",
+      "role": "quality",
+      "source": "rule:value_key"
+    },
+    {
+      "pattern": "{value}-{key}",
+      "role": "quality",
+      "source": "rule:value-key"
+    },
+    {
+      "pattern": "{value}{key}",
+      "role": "quality",
+      "source": "rule:valuekey"
+    },
+    {
+      "pattern": "{key}{value}",
+      "role": "quality",
+      "source": "rule:keyvalue"
+    },
+    {
+      "pattern": "{color}_{garment}",
+      "role": "outfit",
+      "source": "rule:color_garment"
+    },
+    {
+      "pattern": "{color}-{garment}",
+      "role": "outfit",
+      "source": "rule:color-garment"
+    },
+    {
+      "pattern": "*_{garment}",
+      "role": "outfit",
+      "source": "rule:suffix_garment"
+    },
+    {
+      "pattern": "*-{garment}",
+      "role": "outfit",
+      "source": "rule:suffix-garment"
     }
+  ],
+  "rule_plain": [
+    "Exact string in by_role wins.",
+    "{count}{subject} (1girl, 2girl, 3girls, 1boy) \u2192 count, not camera.",
+    "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) \u2192 quality.",
+    "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
+    "Last token after _ or - is a garment_root \u2192 outfit.",
+    "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
+    "Else unknown. Request-conditional keep/drop is Freya's job, not this file."
+  ],
+  "colors": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "orange",
+    "purple",
+    "pink",
+    "black",
+    "white",
+    "grey",
+    "gray",
+    "brown",
+    "gold",
+    "silver",
+    "beige",
+    "navy",
+    "teal",
+    "cyan",
+    "magenta",
+    "violet",
+    "maroon",
+    "olive",
+    "lime",
+    "aqua",
+    "tan",
+    "khaki",
+    "indigo",
+    "crimson",
+    "scarlet",
+    "turquoise"
+  ],
+  "garment_roots": [
+    "dress",
+    "skirt",
+    "shirt",
+    "pants",
+    "shorts",
+    "underwear",
+    "panties",
+    "bra",
+    "bikini",
+    "swimsuit",
+    "boots",
+    "shoes",
+    "jacket",
+    "coat",
+    "hat",
+    "socks",
+    "stockings",
+    "pantyhose",
+    "gloves",
+    "necktie",
+    "scarf",
+    "hoodie",
+    "sweater",
+    "leotard",
+    "kimono",
+    "uniform",
+    "armor",
+    "lingerie",
+    "see-through",
+    "see_through",
+    "bodysuit",
+    "cape",
+    "belt",
+    "bracer",
+    "tank top",
+    "tank_top"
+  ],
+  "not_garment_suffix": [
+    "eyes",
+    "hair",
+    "background",
+    "sky",
+    "skin",
+    "archive",
+    "theme"
+  ],
+  "counts": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6+",
+    "7",
+    "8",
+    "9",
+    "multiple"
+  ],
+  "subjects": [
+    "girl",
+    "girls",
+    "boy",
+    "boys",
+    "other",
+    "others"
+  ],
+  "keys": [
+    "score",
+    "rating",
+    "source",
+    "clip"
+  ],
+  "values": [
+    "9",
+    "8",
+    "7",
+    "6",
+    "5",
+    "4",
+    "8_up",
+    "7_up",
+    "6_up",
+    "5_up",
+    "4_up",
+    "explicit",
+    "sensitive",
+    "questionable",
+    "safe",
+    "nsfw",
+    "anime",
+    "pony",
+    "furry",
+    "cartoon",
+    "v1",
+    "v2",
+    "v3",
+    "xl",
+    "sdxl"
+  ],
+  "by_role": {
+    "outfit": [
+      "dress",
+      "skirt",
+      "shirt",
+      "pants",
+      "shorts",
+      "underwear",
+      "panties",
+      "bra",
+      "bikini",
+      "swimsuit",
+      "boots",
+      "shoes",
+      "jacket",
+      "coat",
+      "hat",
+      "socks",
+      "stockings",
+      "pantyhose",
+      "gloves",
+      "necktie",
+      "scarf",
+      "hoodie",
+      "sweater",
+      "leotard",
+      "kimono",
+      "uniform",
+      "armor",
+      "lingerie",
+      "see-through",
+      "bodysuit",
+      "cape",
+      "belt",
+      "bracer",
+      "tank top",
+      "tank_top"
+    ],
+    "body": [
+      "navel",
+      "nipples",
+      "areolae",
+      "breasts",
+      "collarbone",
+      "midriff",
+      "cleavage"
+    ],
+    "camera": [
+      "looking at viewer",
+      "looking_at_viewer",
+      "cowboy shot",
+      "cowboy_shot",
+      "from behind",
+      "from_behind",
+      "from side",
+      "from_side",
+      "full body",
+      "full_body",
+      "upper body",
+      "upper_body",
+      "sitting",
+      "standing",
+      "smile",
+      "arms at sides",
+      "arms_at_sides",
+      "leaning forward",
+      "leaning_forward"
+    ],
+    "count": [
+      "solo",
+      "1girl",
+      "1boy",
+      "2girls",
+      "2boys"
+    ],
+    "setting": [
+      "indoors",
+      "outdoors",
+      "bedroom",
+      "balcony",
+      "simple background",
+      "simple_background"
+    ],
+    "identity": [
+      "cyclops",
+      "eyepatch",
+      "horns",
+      "one-eyed",
+      "lipstick",
+      "jewelry",
+      "ponytail",
+      "long hair",
+      "long_hair"
+    ],
+    "quality": [
+      "masterpiece",
+      "best quality",
+      "best_quality",
+      "amazing quality",
+      "amazing_quality",
+      "worst quality",
+      "worst_quality",
+      "low quality",
+      "low_quality",
+      "jpeg artifacts",
+      "jpeg_artifacts"
+    ]
   }
 }

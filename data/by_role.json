@@ -1,0 +1,92 @@
+{
+  "outfit": [
+    "dress",
+    "skirt",
+    "shirt",
+    "pants",
+    "shorts",
+    "underwear",
+    "panties",
+    "bra",
+    "bikini",
+    "swimsuit",
+    "boots",
+    "shoes",
+    "jacket",
+    "coat",
+    "hat",
+    "socks",
+    "stockings",
+    "pantyhose",
+    "gloves",
+    "necktie",
+    "scarf",
+    "hoodie",
+    "sweater",
+    "leotard",
+    "kimono",
+    "uniform",
+    "armor",
+    "lingerie",
+    "see-through",
+    "bodysuit",
+    "cape",
+    "belt",
+    "bracer",
+    "tank top"
+  ],
+  "body": [
+    "navel",
+    "nipples",
+    "areolae",
+    "breasts",
+    "collarbone",
+    "midriff",
+    "cleavage"
+  ],
+  "camera": [
+    "looking at viewer",
+    "cowboy shot",
+    "from behind",
+    "from side",
+    "full body",
+    "upper body",
+    "sitting",
+    "standing",
+    "smile",
+    "arms at sides",
+    "leaning forward"
+  ],
+  "count": [
+    "solo",
+    "1girl",
+    "1boy",
+    "2girls",
+    "2boys"
+  ],
+  "setting": [
+    "indoors",
+    "outdoors",
+    "bedroom",
+    "balcony",
+    "simple background"
+  ],
+  "identity": [
+    "cyclops",
+    "eyepatch",
+    "horns",
+    "one-eyed",
+    "lipstick",
+    "jewelry",
+    "ponytail",
+    "long hair"
+  ],
+  "quality": [
+    "masterpiece",
+    "best quality",
+    "amazing quality",
+    "worst quality",
+    "low quality",
+    "jpeg artifacts"
+  ]
+}

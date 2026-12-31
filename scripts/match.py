@@ -1,0 +1,90 @@
+"""Exact by_role, then count/control/color combine rules."""
+from __future__ import annotations
+
+from typing import Any
+
+
+def _norm(tag: str) -> str:
+    return tag.strip().lower().replace(" ", "_")
+
+
+def _set(payload: dict[str, Any], key: str) -> set[str]:
+    return {_norm(x) for x in (payload.get(key) or [])}
+
+
+def _index(payload: dict[str, Any]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for role, names in (payload.get("by_role") or {}).items():
+        for name in names:
+            out[name.lower()] = role
+            out[_norm(name)] = role
+            out[name.lower().replace("_", " ")] = role
+    tags = payload.get("tags") or {}
+    for name, meta in tags.items():
+        if isinstance(meta, dict) and meta.get("role"):
+            out[name.lower()] = meta["role"]
+    return out
+
+
+def _pair(
+    unders: str, lefts: set[str], rights: set[str]
+) -> tuple[str, str] | None:
+    lefts_l = sorted(lefts, key=len, reverse=True)
+    rights_l = sorted(rights, key=len, reverse=True)
+    for left in lefts_l:
+        for sep in ("_", "-", ""):
+            prefix = f"{left}{sep}"
+            if len(prefix) >= len(unders):
+                continue
+            if unders.startswith(prefix) and unders[len(prefix) :] in rights:
+                return left, unders[len(prefix) :]
+    for right in rights_l:
+        for sep in ("_", "-", ""):
+            prefix = f"{right}{sep}"
+            if len(prefix) >= len(unders):
+                continue
+            if unders.startswith(prefix) and unders[len(prefix) :] in lefts:
+                return unders[len(prefix) :], right
+    return None
+
+
+def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
+    raw = tag.strip().lower()
+    idx = _index(payload)
+    if raw in idx:
+        return {"tag": raw, "role": idx[raw], "source": "by_role"}
+    unders = _norm(raw)
+    if unders in idx:
+        return {"tag": raw, "role": idx[unders], "source": "by_role"}
+    spaced = raw.replace("_", " ")
+    if spaced in idx:
+        return {"tag": raw, "role": idx[spaced], "source": "by_role"}
+
+    counts = sorted(_set(payload, "counts"), key=len, reverse=True)
+    subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
+    for count in counts:
+        if unders.startswith(count) and unders[len(count) :] in subjects:
+            return {"tag": raw, "role": "count", "source": "rule:count_subject"}
+
+    keys = _set(payload, "keys") or _set(payload, "controls")
+    values = _set(payload, "values") or _set(payload, "versions")
+    if _pair(unders, keys, values):
+        return {"tag": raw, "role": "quality", "source": "rule:key_value"}
+
+    garments = _set(payload, "garment_roots")
+    colors = _set(payload, "colors")
+    blocked = _set(payload, "not_garment_suffix")
+    for sep, color_src, suffix_src in (
+        ("_", "rule:color_garment", "rule:suffix_garment"),
+        ("-", "rule:color-garment", "rule:suffix-garment"),
+    ):
+        if sep not in unders:
+            continue
+        head, last = unders.rsplit(sep, 1)
+        if not head or not last or last in blocked or last not in garments:
+            continue
+        first = head.split(sep, 1)[0]
+        if first in colors:
+            return {"tag": raw, "role": "outfit", "source": color_src}
+        return {"tag": raw, "role": "outfit", "source": suffix_src}
+    return {"tag": raw, "role": "unknown", "source": "miss"}
