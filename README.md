@@ -22,7 +22,7 @@ Shape:
 }
 ```
 
-Missing tag → `unknown`. Do not invent a role.
+Missing tag → exact miss, then combine rules (`{color}_{garment}`, `{color}-{garment}`, `*_{garment}`). Last token must be a **garment root** (`shirt`, not `eyes` / `hair` / `background`). Do not invent a role.
 
 Rebuild after editing `data/`:
 

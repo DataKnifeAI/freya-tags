@@ -1,0 +1,22 @@
+[
+  {
+    "pattern": "{color}_{garment}",
+    "role": "outfit",
+    "source": "rule:color_garment"
+  },
+  {
+    "pattern": "{color}-{garment}",
+    "role": "outfit",
+    "source": "rule:color-garment"
+  },
+  {
+    "pattern": "*_{garment}",
+    "role": "outfit",
+    "source": "rule:suffix_garment"
+  },
+  {
+    "pattern": "*-{garment}",
+    "role": "outfit",
+    "source": "rule:suffix-garment"
+  }
+]

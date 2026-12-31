@@ -10077,5 +10077,94 @@
       "role": "outfit",
       "source": "danbooru-implication:skirt"
     }
-  }
+  },
+  "colors": [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "orange",
+    "purple",
+    "pink",
+    "black",
+    "white",
+    "grey",
+    "gray",
+    "brown",
+    "gold",
+    "silver",
+    "beige",
+    "navy",
+    "teal",
+    "cyan",
+    "magenta",
+    "violet",
+    "maroon",
+    "olive",
+    "lime",
+    "aqua",
+    "tan",
+    "khaki",
+    "indigo",
+    "crimson",
+    "scarlet",
+    "turquoise"
+  ],
+  "garment_roots": [
+    "dress",
+    "skirt",
+    "shirt",
+    "pants",
+    "shorts",
+    "underwear",
+    "panties",
+    "bra",
+    "bikini",
+    "swimsuit",
+    "boots",
+    "shoes",
+    "jacket",
+    "coat",
+    "hat",
+    "socks",
+    "stockings",
+    "pantyhose",
+    "gloves",
+    "necktie",
+    "scarf",
+    "hoodie",
+    "sweater",
+    "leotard",
+    "kimono",
+    "uniform",
+    "armor",
+    "lingerie",
+    "see-through",
+    "see_through",
+    "bodysuit",
+    "cape",
+    "belt"
+  ],
+  "rules": [
+    {
+      "pattern": "{color}_{garment}",
+      "role": "outfit",
+      "source": "rule:color_garment"
+    },
+    {
+      "pattern": "{color}-{garment}",
+      "role": "outfit",
+      "source": "rule:color-garment"
+    },
+    {
+      "pattern": "*_{garment}",
+      "role": "outfit",
+      "source": "rule:suffix_garment"
+    },
+    {
+      "pattern": "*-{garment}",
+      "role": "outfit",
+      "source": "rule:suffix-garment"
+    }
+  ]
 }
