@@ -1,38 +1,38 @@
 [
   {
-    "pattern": "{count}{noun}",
-    "role": "camera",
-    "source": "rule:count_noun"
+    "pattern": "{count}{subject}",
+    "role": "count",
+    "source": "rule:count_subject"
   },
   {
-    "pattern": "{control}_{version}",
+    "pattern": "{key}_{value}",
     "role": "quality",
-    "source": "rule:control_version"
+    "source": "rule:key_value"
   },
   {
-    "pattern": "{control}-{version}",
+    "pattern": "{key}-{value}",
     "role": "quality",
-    "source": "rule:control-version"
+    "source": "rule:key-value"
   },
   {
-    "pattern": "{version}_{control}",
+    "pattern": "{value}_{key}",
     "role": "quality",
-    "source": "rule:version_control"
+    "source": "rule:value_key"
   },
   {
-    "pattern": "{version}-{control}",
+    "pattern": "{value}-{key}",
     "role": "quality",
-    "source": "rule:version-control"
+    "source": "rule:value-key"
   },
   {
-    "pattern": "{version}{control}",
+    "pattern": "{value}{key}",
     "role": "quality",
-    "source": "rule:versioncontrol"
+    "source": "rule:valuekey"
   },
   {
-    "pattern": "{control}{version}",
+    "pattern": "{key}{value}",
     "role": "quality",
-    "source": "rule:controlversion"
+    "source": "rule:keyvalue"
   },
   {
     "pattern": "{color}_{garment}",

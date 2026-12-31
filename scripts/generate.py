@@ -23,19 +23,19 @@ def main() -> None:
     rules = json.loads((ROOT / "data" / "rules.json").read_text())
     not_suffix = json.loads((ROOT / "data" / "not_garment_suffix.json").read_text())
     counts = json.loads((ROOT / "data" / "counts.json").read_text())
-    count_nouns = json.loads((ROOT / "data" / "count_nouns.json").read_text())
-    controls = json.loads((ROOT / "data" / "controls.json").read_text())
-    versions = json.loads((ROOT / "data" / "versions.json").read_text())
+    subjects = json.loads((ROOT / "data" / "subjects.json").read_text())
+    key_names = json.loads((ROOT / "data" / "keys.json").read_text())
+    values = json.loads((ROOT / "data" / "values.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
-        keys: list[str] = []
+        acc: list[str] = []
         seen: set[str] = set()
         for name in names:
             for v in variants(name):
                 if v not in seen:
                     seen.add(v)
-                    keys.append(v)
-        compact[role] = keys
+                    acc.append(v)
+        compact[role] = acc
     for tag, meta in overrides.items():
         role = meta.get("role") if isinstance(meta, dict) else None
         if not role:
@@ -50,7 +50,8 @@ def main() -> None:
         "roles": {
             "outfit": "clothes, underwear, see-through",
             "body": "anatomy",
-            "camera": "framing, pose, count",
+            "camera": "framing, angle, pose — not how many people",
+            "count": "how many people (1girl, 2boys, solo)",
             "setting": "place / time / weather",
             "identity": "generic character marks, not a named IP",
             "quality": "masterpiece / score fluff",
@@ -59,8 +60,8 @@ def main() -> None:
         "rules": rules,
         "rule_plain": [
             "Exact string in by_role wins.",
-            "{count}{noun} (1girl, 2girls, 3girls, 2boy) → camera.",
-            "{control}_{version} / {control}-{version} / {version}{control} (score_9, rating-explicit, v2score) → quality.",
+            "{count}{subject} (1girl, 2girl, 3girls, 1boy) → count, not camera.",
+            "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) → quality.",
             "{color}_{garment_root} and {color}-{garment_root} → outfit.",
             "Last token after _ or - is a garment_root → outfit.",
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
@@ -70,9 +71,9 @@ def main() -> None:
         "garment_roots": garment_roots,
         "not_garment_suffix": not_suffix,
         "counts": counts,
-        "count_nouns": count_nouns,
-        "controls": controls,
-        "versions": versions,
+        "subjects": subjects,
+        "keys": key_names,
+        "values": values,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

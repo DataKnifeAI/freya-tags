@@ -61,13 +61,15 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         return {"tag": raw, "role": idx[spaced], "source": "by_role"}
 
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
-    nouns = _set(payload, "count_nouns")
+    subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
     for count in counts:
-        if unders.startswith(count) and unders[len(count) :] in nouns:
-            return {"tag": raw, "role": "camera", "source": "rule:count_noun"}
+        if unders.startswith(count) and unders[len(count) :] in subjects:
+            return {"tag": raw, "role": "count", "source": "rule:count_subject"}
 
-    if _pair(unders, _set(payload, "controls"), _set(payload, "versions")):
-        return {"tag": raw, "role": "quality", "source": "rule:control_version"}
+    keys = _set(payload, "keys") or _set(payload, "controls")
+    values = _set(payload, "values") or _set(payload, "versions")
+    if _pair(unders, keys, values):
+        return {"tag": raw, "role": "quality", "source": "rule:key_value"}
 
     garments = _set(payload, "garment_roots")
     colors = _set(payload, "colors")

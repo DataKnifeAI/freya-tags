@@ -50,7 +50,9 @@
     "upper body",
     "sitting",
     "standing",
-    "smile",
+    "smile"
+  ],
+  "count": [
     "solo",
     "1girl",
     "1boy",

@@ -4,7 +4,8 @@
   "roles": {
     "outfit": "clothes, underwear, see-through",
     "body": "anatomy",
-    "camera": "framing, pose, count",
+    "camera": "framing, angle, pose \u2014 not how many people",
+    "count": "how many people (1girl, 2boys, solo)",
     "setting": "place / time / weather",
     "identity": "generic character marks, not a named IP",
     "quality": "masterpiece / score fluff",
@@ -12,39 +13,39 @@
   },
   "rules": [
     {
-      "pattern": "{count}{noun}",
-      "role": "camera",
-      "source": "rule:count_noun"
+      "pattern": "{count}{subject}",
+      "role": "count",
+      "source": "rule:count_subject"
     },
     {
-      "pattern": "{control}_{version}",
+      "pattern": "{key}_{value}",
       "role": "quality",
-      "source": "rule:control_version"
+      "source": "rule:key_value"
     },
     {
-      "pattern": "{control}-{version}",
+      "pattern": "{key}-{value}",
       "role": "quality",
-      "source": "rule:control-version"
+      "source": "rule:key-value"
     },
     {
-      "pattern": "{version}_{control}",
+      "pattern": "{value}_{key}",
       "role": "quality",
-      "source": "rule:version_control"
+      "source": "rule:value_key"
     },
     {
-      "pattern": "{version}-{control}",
+      "pattern": "{value}-{key}",
       "role": "quality",
-      "source": "rule:version-control"
+      "source": "rule:value-key"
     },
     {
-      "pattern": "{version}{control}",
+      "pattern": "{value}{key}",
       "role": "quality",
-      "source": "rule:versioncontrol"
+      "source": "rule:valuekey"
     },
     {
-      "pattern": "{control}{version}",
+      "pattern": "{key}{value}",
       "role": "quality",
-      "source": "rule:controlversion"
+      "source": "rule:keyvalue"
     },
     {
       "pattern": "{color}_{garment}",
@@ -69,8 +70,8 @@
   ],
   "rule_plain": [
     "Exact string in by_role wins.",
-    "{count}{noun} (1girl, 2girls, 3girls, 2boy) \u2192 camera.",
-    "{control}_{version} / {control}-{version} / {version}{control} (score_9, rating-explicit, v2score) \u2192 quality.",
+    "{count}{subject} (1girl, 2girl, 3girls, 1boy) \u2192 count, not camera.",
+    "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) \u2192 quality.",
     "{color}_{garment_root} and {color}-{garment_root} \u2192 outfit.",
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
@@ -166,7 +167,7 @@
     "9",
     "multiple"
   ],
-  "count_nouns": [
+  "subjects": [
     "girl",
     "girls",
     "boy",
@@ -174,13 +175,13 @@
     "other",
     "others"
   ],
-  "controls": [
+  "keys": [
     "score",
     "rating",
     "source",
     "clip"
   ],
-  "versions": [
+  "values": [
     "9",
     "8",
     "7",
@@ -265,7 +266,9 @@
       "upper_body",
       "sitting",
       "standing",
-      "smile",
+      "smile"
+    ],
+    "count": [
       "solo",
       "1girl",
       "1boy",
