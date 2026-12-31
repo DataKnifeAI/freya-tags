@@ -52,10 +52,11 @@ Danbooru is queried with a named User-Agent and sleeps between pages. Outfit rol
 2. `python3 scripts/import_danbooru.py` — Danbooru tag implications (clothes graph) + a small camera/body/quality/identity seed
 3. Remaining seed in `data/tags.json`
 
-LoRA `trainedWords` and Civitai community prompts stay **per-asset**. They are not this map.
+LoRA **activation**, character names, and IP-specific look (a given show character’s dump) stay **on the pin**. This map is shared vocabulary only: clothes, camera, generic body, generic marks (`cyclops`), quality. Do not import Danbooru `character`/`copyright` tags or Civitai `trainedWords`.
 
 ## What this is not
 
 - Not a MARK list inside `freya-api`
 - Not “nude this time” — that is the request
 - Not Most Reactions community pages
+- Not a character/IP bible — the LoRA is that source
