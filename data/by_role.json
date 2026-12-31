@@ -34,6 +34,7 @@
     "belt",
     "bracer",
     "tank top",
+    "crop top",
     "formal",
     "cleavage"
   ],
@@ -43,7 +44,10 @@
     "areolae",
     "breasts",
     "collarbone",
-    "midriff"
+    "midriff",
+    "bulge",
+    "muscular",
+    "pecs"
   ],
   "camera": [
     "looking at viewer",
@@ -55,22 +59,34 @@
     "sitting",
     "standing",
     "smile",
+    "smirk",
     "arms at sides",
-    "leaning forward"
+    "leaning forward",
+    "dutch angle",
+    "side view",
+    "on knees",
+    "hands behind head",
+    "dynamic pose",
+    "depth of field"
   ],
   "count": [
     "solo",
     "1girl",
     "1boy",
     "2girls",
-    "2boys"
+    "2boys",
+    "male focus",
+    "males only"
   ],
   "setting": [
     "indoors",
     "outdoors",
     "bedroom",
     "balcony",
-    "simple background"
+    "simple background",
+    "detailed background",
+    "night",
+    "window"
   ],
   "identity": [
     "cyclops",
@@ -79,8 +95,11 @@
     "one-eyed",
     "lipstick",
     "jewelry",
+    "earrings",
     "ponytail",
-    "long hair"
+    "long hair",
+    "short hair",
+    "lips"
   ],
   "quality": [
     "masterpiece",
@@ -88,6 +107,10 @@
     "amazing quality",
     "worst quality",
     "low quality",
-    "jpeg artifacts"
+    "jpeg artifacts",
+    "absurdres",
+    "highres",
+    "newest",
+    "very aesthetic"
   ]
 }
