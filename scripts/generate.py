@@ -54,7 +54,8 @@ def main() -> None:
         "roles": {
             "outfit": "clothes, underwear, see-through",
             "body": "anatomy",
-            "camera": "framing, angle, pose — not how many people",
+            "camera": "framing, angle — not how many people, not what they are doing",
+            "act": "what people are doing: kiss, hug, a position — not camera",
             "count": "how many people (1girl, 2boys, solo)",
             "setting": "place / time / weather",
             "identity": "generic character marks, not a named IP",

@@ -4,7 +4,8 @@
   "roles": {
     "outfit": "clothes, underwear, see-through",
     "body": "anatomy",
-    "camera": "framing, angle, pose \u2014 not how many people",
+    "camera": "framing, angle \u2014 not how many people, not what they are doing",
+    "act": "what people are doing: kiss, hug, a position \u2014 not camera",
     "count": "how many people (1girl, 2boys, solo)",
     "setting": "place / time / weather",
     "identity": "generic character marks, not a named IP",
@@ -396,6 +397,26 @@
       "posing",
       "one eye closed",
       "one_eye_closed"
+    ],
+    "act": [
+      "kissing",
+      "hug",
+      "hugging",
+      "holding hands",
+      "holding_hands",
+      "dancing",
+      "walking",
+      "waving",
+      "lying",
+      "on back",
+      "on_back",
+      "on side",
+      "on_side",
+      "straddling",
+      "missionary",
+      "cowgirl",
+      "hetero",
+      "sex"
     ],
     "count": [
       "solo",
