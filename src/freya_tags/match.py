@@ -90,6 +90,9 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
 
     sizes = _set(payload, "sizes")
     body_roots = _set(payload, "body_roots")
+    words = raw.split()
+    if len(words) == 2 and _norm(words[0]) in sizes and _norm(words[1]) in body_roots:
+        return {"tag": raw, "role": "body", "source": "rule:size_body"}
     for sep in ("_", "-"):
         if sep not in unders:
             continue
