@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Smoke the v0.1 matrix. Fail if a known tag gets the wrong role."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from match import lookup  # noqa: E402
+
+CASES = [
+    ("lingerie", "outfit"),
+    ("fuchsia_shirt", "outfit"),
+    ("bracer", "outfit"),
+    ("navel", "body"),
+    ("cleavage", "body"),
+    ("cowboy shot", "camera"),
+    ("arms at sides", "camera"),
+    ("1girl", "count"),
+    ("3girls", "count"),
+    ("2girl", "count"),
+    ("solo", "count"),
+    ("bedroom", "setting"),
+    ("cyclops", "identity"),
+    ("lipstick", "identity"),
+    ("score_9", "quality"),
+    ("rating-explicit", "quality"),
+    ("red_eyes", "unknown"),
+    ("white_background", "unknown"),
+    ("black_hair", "unknown"),
+]
+
+
+def main() -> int:
+    payload = json.loads((ROOT / "dist" / "freya-tags.json").read_text())
+    bad = 0
+    for tag, want in CASES:
+        got = lookup(tag, payload)["role"]
+        mark = "ok" if got == want else "FAIL"
+        if got != want:
+            bad += 1
+        print(f"{mark:4} {tag!r:22} → {got} (want {want})")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

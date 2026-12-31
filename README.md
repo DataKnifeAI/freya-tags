@@ -24,8 +24,8 @@ Rebuild:
 
 ```
 python3 scripts/generate.py
+python3 scripts/check.py
 python3 scripts/lookup.py fuchsia_shirt
-python3 scripts/lookup.py red_eyes
 ```
 
 ## Roles

@@ -31,7 +31,9 @@
     "see-through",
     "bodysuit",
     "cape",
-    "belt"
+    "belt",
+    "bracer",
+    "tank top"
   ],
   "body": [
     "navel",
@@ -39,7 +41,8 @@
     "areolae",
     "breasts",
     "collarbone",
-    "midriff"
+    "midriff",
+    "cleavage"
   ],
   "camera": [
     "looking at viewer",
@@ -50,7 +53,9 @@
     "upper body",
     "sitting",
     "standing",
-    "smile"
+    "smile",
+    "arms at sides",
+    "leaning forward"
   ],
   "count": [
     "solo",
@@ -59,8 +64,23 @@
     "2girls",
     "2boys"
   ],
-  "setting": ["indoors"],
-  "identity": ["cyclops", "eyepatch", "horns", "one-eyed"],
+  "setting": [
+    "indoors",
+    "outdoors",
+    "bedroom",
+    "balcony",
+    "simple background"
+  ],
+  "identity": [
+    "cyclops",
+    "eyepatch",
+    "horns",
+    "one-eyed",
+    "lipstick",
+    "jewelry",
+    "ponytail",
+    "long hair"
+  ],
   "quality": [
     "masterpiece",
     "best quality",

@@ -142,7 +142,10 @@
     "see_through",
     "bodysuit",
     "cape",
-    "belt"
+    "belt",
+    "bracer",
+    "tank top",
+    "tank_top"
   ],
   "not_garment_suffix": [
     "eyes",
@@ -241,7 +244,10 @@
       "see-through",
       "bodysuit",
       "cape",
-      "belt"
+      "belt",
+      "bracer",
+      "tank top",
+      "tank_top"
     ],
     "body": [
       "navel",
@@ -249,7 +255,8 @@
       "areolae",
       "breasts",
       "collarbone",
-      "midriff"
+      "midriff",
+      "cleavage"
     ],
     "camera": [
       "looking at viewer",
@@ -266,7 +273,11 @@
       "upper_body",
       "sitting",
       "standing",
-      "smile"
+      "smile",
+      "arms at sides",
+      "arms_at_sides",
+      "leaning forward",
+      "leaning_forward"
     ],
     "count": [
       "solo",
@@ -276,13 +287,23 @@
       "2boys"
     ],
     "setting": [
-      "indoors"
+      "indoors",
+      "outdoors",
+      "bedroom",
+      "balcony",
+      "simple background",
+      "simple_background"
     ],
     "identity": [
       "cyclops",
       "eyepatch",
       "horns",
-      "one-eyed"
+      "one-eyed",
+      "lipstick",
+      "jewelry",
+      "ponytail",
+      "long hair",
+      "long_hair"
     ],
     "quality": [
       "masterpiece",
