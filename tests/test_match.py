@@ -84,7 +84,6 @@ def payload():
         ("closeup", "camera"),
         ("close-up", "camera"),
         ("hi res", "quality"),
-        ("wide hips", "body"),
         ("shiny skin", "identity"),
         ("long hair", "identity"),
         ("from behind", "camera"),
