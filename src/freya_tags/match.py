@@ -145,3 +145,39 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         if first in colors and last in setting_roots:
             return {"tag": raw, "role": "setting", "source": "rule:color_setting"}
     return {"tag": raw, "role": "unknown", "source": "miss"}
+
+
+DEFAULT_STAMP_ORDER = [
+    "body",
+    "count",
+    "identity",
+    "act",
+    "camera",
+    "outfit",
+    "setting",
+    "quality",
+]
+
+
+def stamp_priority(role: str, payload: dict[str, Any] | None = None) -> int:
+    """Lower number is closer to CLIP's 77-token head. Unknown (the ask) is 0."""
+    order = (payload or {}).get("stamp_order") or DEFAULT_STAMP_ORDER
+    if role == "unknown":
+        return 0
+    try:
+        return list(order).index(role) + 1
+    except ValueError:
+        return 0
+
+
+def order_tags(tags: list[str], payload: dict[str, Any]) -> list[str]:
+    """Stable sort of kept tags. Does not keep/drop."""
+    ranked = []
+    for i, raw in enumerate(tags):
+        t = raw.strip()
+        if not t:
+            continue
+        role = lookup(t, payload)["role"]
+        ranked.append((stamp_priority(role, payload), i, t))
+    ranked.sort()
+    return [t for _, _, t in ranked]

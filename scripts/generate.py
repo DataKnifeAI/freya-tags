@@ -31,6 +31,7 @@ def main() -> None:
     appearance_roots = json.loads((ROOT / "data" / "appearance_roots.json").read_text())
     setting_roots = json.loads((ROOT / "data" / "setting_roots.json").read_text())
     aliases = json.loads((ROOT / "data" / "aliases.json").read_text())
+    stamp_order = json.loads((ROOT / "data" / "stamp_order.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -75,6 +76,7 @@ def main() -> None:
             "Last token after _ or - is a garment_root → outfit.",
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
             "Else unknown. Request-conditional keep/drop is Freya's job, not this file.",
+            "stamp_order is CLIP-front priority for kept tags. Unknown/user-ask stays first. Quality last (usually dropped).",
         ],
         "colors": colors,
         "garment_roots": garment_roots,
@@ -88,6 +90,7 @@ def main() -> None:
         "appearance_roots": appearance_roots,
         "setting_roots": setting_roots,
         "aliases": aliases,
+        "stamp_order": stamp_order,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

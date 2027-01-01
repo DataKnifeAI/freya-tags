@@ -95,3 +95,17 @@ def test_alias_targets_are_in_by_role(payload):
     for src, dst in aliases.items():
         role = lookup(dst, payload)["role"]
         assert role != "unknown", f"{src!r} -> {dst!r} is unknown"
+
+
+def test_stamp_order_puts_ask_then_body_before_quality(payload):
+    from freya_tags.match import order_tags
+
+    out = order_tags(
+        ["masterpiece", "1boy", "navel", "standing", "beach", "xyzzy"],
+        payload,
+    )
+    assert out[0] == "xyzzy"
+    assert out.index("navel") < out.index("1boy")
+    assert out.index("1boy") < out.index("standing")
+    assert out.index("standing") < out.index("beach")
+    assert out[-1] == "masterpiece"
