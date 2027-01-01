@@ -51,6 +51,16 @@ def payload():
         ("kissing", "act"),
         ("sex", "act"),
         ("on back", "act"),
+        ("missionary", "act"),
+        ("doggystyle", "act"),
+        ("cowgirl position", "act"),
+        ("fellatio", "act"),
+        ("forest", "setting"),
+        ("on bed", "setting"),
+        ("starry sky", "setting"),
+        ("rain", "setting"),
+        ("cafe", "setting"),
+        ("blue_sky", "setting"),
     ],
 )
 def test_lookup_role(payload, tag, want):

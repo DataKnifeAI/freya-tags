@@ -46,6 +46,12 @@ CASES = [
     ("kissing", "act"),
     ("sex", "act"),
     ("on back", "act"),
+    ("missionary", "act"),
+    ("doggystyle", "act"),
+    ("forest", "setting"),
+    ("on bed", "setting"),
+    ("cafe", "setting"),
+    ("blue_sky", "setting"),
 ]
 
 
