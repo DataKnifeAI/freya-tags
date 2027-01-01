@@ -90,9 +90,7 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
     for count in counts:
         if unders.startswith(count):
-            rest = unders[len(count) :]
-            if rest.startswith("_"):
-                rest = rest[1:]
+            rest = unders[len(count) :].removeprefix("_")
             if rest in subjects:
                 return {"tag": raw, "role": "count", "source": "rule:count_subject"}
 
