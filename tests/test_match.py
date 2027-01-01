@@ -64,6 +64,17 @@ def payload():
         ("school", "setting"),
         ("classroom", "setting"),
         ("hallway", "setting"),
+        ("official art", "quality"),
+        ("dramatic lighting", "quality"),
+        ("2d", "quality"),
+        ("mouth focus", "camera"),
+        ("nude", "act"),
+        ("school uniform", "outfit"),
+        ("pointy ears", "identity"),
+        ("gigantic breasts", "body"),
+        ("huge cock", "body"),
+        ("black background", "setting"),
+        ("green sclera", "identity"),
     ],
 )
 def test_lookup_role(payload, tag, want):

@@ -1,1 +1,18 @@
-["hair", "eyes", "skin"]
+[
+  "hair",
+  "eyes",
+  "skin",
+  "bangs",
+  "braid",
+  "ponytail",
+  "tail",
+  "ears",
+  "sclera",
+  "pupils",
+  "fur",
+  "nose",
+  "lips",
+  "eyelashes",
+  "eyebrows",
+  "whiskers"
+]
