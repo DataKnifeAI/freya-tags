@@ -68,3 +68,10 @@ def payload():
 )
 def test_lookup_role(payload, tag, want):
     assert lookup(tag, payload)["role"] == want
+
+
+def test_alias_targets_are_in_by_role(payload):
+    aliases = payload.get("aliases") or {}
+    for src, dst in aliases.items():
+        role = lookup(dst, payload)["role"]
+        assert role != "unknown", f"{src!r} -> {dst!r} is unknown"

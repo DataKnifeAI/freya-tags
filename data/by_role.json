@@ -81,7 +81,6 @@
     "sitting",
     "standing",
     "smile",
-    "smiling",
     "smirk",
     "smug",
     "arms at sides",
@@ -123,7 +122,6 @@
   "act": [
     "kissing",
     "hug",
-    "hugging",
     "holding hands",
     "dancing",
     "walking",
@@ -133,7 +131,6 @@
     "on side",
     "straddling",
     "missionary",
-    "cowgirl",
     "hetero",
     "sex",
     "kiss",
@@ -165,8 +162,6 @@
     "femdom",
     "bondage",
     "restrained",
-    "yuri",
-    "yaoi",
     "against wall",
     "showering",
     "bathing",
@@ -312,7 +307,9 @@
     "mature female",
     "anthro",
     "furry",
-    "colored skin"
+    "colored skin",
+    "yuri",
+    "yaoi"
   ],
   "quality": [
     "masterpiece",

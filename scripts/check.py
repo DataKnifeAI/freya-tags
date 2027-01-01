@@ -66,6 +66,13 @@ def main() -> int:
         if got != want:
             bad += 1
         print(f"{mark:4} {tag!r:22} → {got} (want {want})")
+    aliases = payload.get("aliases") or {}
+    for src, dst in aliases.items():
+        got = lookup(dst, payload)["role"]
+        mark = "ok" if got != "unknown" else "FAIL"
+        if got == "unknown":
+            bad += 1
+        print(f"{mark:4} alias {src!r} -> {dst!r} → {got}")
     return 1 if bad else 0
 
 
