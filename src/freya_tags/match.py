@@ -76,6 +76,16 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
             if hit.get("role") and hit["role"] != "unknown":
                 return {"tag": raw, "role": hit["role"], "source": "alias"}
 
+    garments = _set(payload, "garment_roots")
+    if unders in garments:
+        return {"tag": raw, "role": "outfit", "source": "rule:garment_atom"}
+    if unders in _set(payload, "body_roots"):
+        return {"tag": raw, "role": "body", "source": "rule:body_atom"}
+    if unders in _set(payload, "appearance_roots"):
+        return {"tag": raw, "role": "identity", "source": "rule:appearance_atom"}
+    if unders in _set(payload, "setting_roots"):
+        return {"tag": raw, "role": "setting", "source": "rule:setting_atom"}
+
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
     for count in counts:
