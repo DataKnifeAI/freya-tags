@@ -75,7 +75,6 @@ def payload():
         ("2d", "quality"),
         ("mouth focus", "camera"),
         ("nude", "act"),
-        ("school uniform", "outfit"),
         ("pointy ears", "identity"),
         ("gigantic breasts", "body"),
         ("huge cock", "body"),
