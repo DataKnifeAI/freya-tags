@@ -144,7 +144,81 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         first = head.split(sep, 1)[0]
         if first in colors and last in setting_roots:
             return {"tag": raw, "role": "setting", "source": "rule:color_setting"}
+
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "quality_mods"),
+        _set(payload, "quality_parts"),
+        "quality",
+        "rule:quality_mod_part",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "appearance_mods"),
+        _set(payload, "appearance_roots"),
+        "identity",
+        "rule:appearance_mod",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "background_mods"),
+        _set(payload, "setting_roots"),
+        "setting",
+        "rule:background_mod",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        {"from"},
+        _set(payload, "from_rel"),
+        "camera",
+        "rule:from_rel",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "creature_mods"),
+        _set(payload, "creature_parts") or {"ears", "tail"},
+        "identity",
+        "rule:creature_part",
+    )
+    if hit:
+        return hit
     return {"tag": raw, "role": "unknown", "source": "miss"}
+
+
+def _two_word(
+    raw: str,
+    unders: str,
+    lefts: set[str],
+    rights: set[str],
+    role: str,
+    source: str,
+) -> dict[str, str] | None:
+    words = raw.split()
+    if len(words) == 2 and _norm(words[0]) in lefts and _norm(words[1]) in rights:
+        return {"tag": raw, "role": role, "source": source}
+    for sep in ("_", "-"):
+        if sep not in unders:
+            continue
+        head, last = unders.rsplit(sep, 1)
+        if not head or not last:
+            continue
+        first = head.split(sep, 1)[0]
+        if first in lefts and last in rights:
+            return {"tag": raw, "role": role, "source": source}
+    return None
 
 
 DEFAULT_STAMP_ORDER = [

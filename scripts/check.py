@@ -62,6 +62,9 @@ CASES = [
     ("school uniform", "outfit"),
     ("pointy ears", "identity"),
     ("gigantic breasts", "body"),
+    ("wide hips", "body"),
+    ("shiny skin", "identity"),
+    ("fox ears", "identity"),
 ]
 
 

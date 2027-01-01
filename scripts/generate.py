@@ -32,6 +32,13 @@ def main() -> None:
     setting_roots = json.loads((ROOT / "data" / "setting_roots.json").read_text())
     aliases = json.loads((ROOT / "data" / "aliases.json").read_text())
     stamp_order = json.loads((ROOT / "data" / "stamp_order.json").read_text())
+    appearance_mods = json.loads((ROOT / "data" / "appearance_mods.json").read_text())
+    background_mods = json.loads((ROOT / "data" / "background_mods.json").read_text())
+    from_rel = json.loads((ROOT / "data" / "from_rel.json").read_text())
+    creature_mods = json.loads((ROOT / "data" / "creature_mods.json").read_text())
+    creature_parts = json.loads((ROOT / "data" / "creature_parts.json").read_text())
+    quality_mods = json.loads((ROOT / "data" / "quality_mods.json").read_text())
+    quality_parts = json.loads((ROOT / "data" / "quality_parts.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -69,7 +76,12 @@ def main() -> None:
             "Exact string in by_role wins.",
             "{count}{subject} (1girl, 2girl, 3girls, 1boy) → count, not camera.",
             "{key}_{value} / {key}-{value} / {value}{key} (score_9, rating-explicit) → quality.",
-            "{size}_{body_root} → body.",
+            "{size}_{body_root} → body (wide hips, large breasts).",
+            "{appearance_mod}_{appearance} → identity (shiny skin, long hair).",
+            "{background_mod}_{setting_root} → setting (simple background).",
+            "from_{rel} → camera (from behind).",
+            "{creature}_{ears|tail} → identity (fox ears).",
+            "{quality_mod}_{eyes|hair|face} → quality (detailed eyes).",
             "{color}_{appearance} (orange hair, black eyes) → identity.",
             "{color}_{setting_root} (white background) → setting.",
             "{color}_{garment_root} and {color}-{garment_root} → outfit.",
@@ -91,6 +103,13 @@ def main() -> None:
         "setting_roots": setting_roots,
         "aliases": aliases,
         "stamp_order": stamp_order,
+        "appearance_mods": appearance_mods,
+        "background_mods": background_mods,
+        "from_rel": from_rel,
+        "creature_mods": creature_mods,
+        "creature_parts": creature_parts,
+        "quality_mods": quality_mods,
+        "quality_parts": quality_parts,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -23,7 +23,11 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.
 | `{count}{subject}` | count | `1girl`, `2boys` |
 | `{key}_{value}` / `{key}-{value}` | quality | `score_9`, `source_anime` |
 | `{color}_{garment}` / `*_{garment}` | outfit | `red_shirt`, `fuchsia_shirt` |
-| `{size}_{figure}` | body | size + figure term |
+| `{size}_{figure}` | body | `wide hips`, `large breasts` |
+| `{appearance_mod}_{appearance}` | identity | `shiny skin`, `long hair` |
+| `{background_mod}_{setting}` | setting | `simple background` |
+| `from_{rel}` | camera | `from behind` |
+| `{creature}_{ears\|tail}` | identity | `fox ears` |
 | `{color}_{appearance}` | identity | `orange hair`, `black_eyes` |
 | `{color}_{setting}` | setting | `white background` |
 
