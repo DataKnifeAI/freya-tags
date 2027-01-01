@@ -75,6 +75,12 @@ def payload():
         ("huge cock", "body"),
         ("black background", "setting"),
         ("green sclera", "identity"),
+        ("fullbody", "camera"),
+        ("1 man", "count"),
+        ("male", "count"),
+        ("official style", "quality"),
+        ("arched back", "camera"),
+        ("eye catching", "quality"),
     ],
 )
 def test_lookup_role(payload, tag, want):

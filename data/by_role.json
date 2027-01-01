@@ -167,7 +167,10 @@
     "surprise",
     "clenched teeth",
     "half-closed eyes",
-    "wink"
+    "wink",
+    "arched back",
+    "drooling",
+    "fullbody"
   ],
   "act": [
     "kissing",
@@ -260,7 +263,10 @@
     "2boys",
     "male focus",
     "males only",
-    "female"
+    "female",
+    "male",
+    "1man",
+    "1 man"
   ],
   "setting": [
     "indoors",
@@ -462,6 +468,10 @@
     "cute",
     "motion lines",
     "very awa",
-    "break"
+    "break",
+    "detailed face",
+    "detailed hair",
+    "eye catching",
+    "official style"
   ]
 }

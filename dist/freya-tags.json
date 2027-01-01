@@ -356,7 +356,13 @@
     "inside": "indoors",
     "blushing": "blush",
     "official artwork": "official art",
-    "completely naked": "completely nude"
+    "completely naked": "completely nude",
+    "fullbody": "full body",
+    "full body": "full body",
+    "1 man": "1man",
+    "official style": "official art",
+    "eyecatching": "eye catching",
+    "eye-catching": "eye catching"
   },
   "by_role": {
     "outfit": [
@@ -600,7 +606,11 @@
       "clenched_teeth",
       "half-closed eyes",
       "half-closed_eyes",
-      "wink"
+      "wink",
+      "arched back",
+      "arched_back",
+      "drooling",
+      "fullbody"
     ],
     "act": [
       "kissing",
@@ -724,7 +734,11 @@
       "male_focus",
       "males only",
       "males_only",
-      "female"
+      "female",
+      "male",
+      "1man",
+      "1 man",
+      "1_man"
     ],
     "setting": [
       "indoors",
@@ -1006,7 +1020,15 @@
       "motion_lines",
       "very awa",
       "very_awa",
-      "break"
+      "break",
+      "detailed face",
+      "detailed_face",
+      "detailed hair",
+      "detailed_hair",
+      "eye catching",
+      "eye_catching",
+      "official style",
+      "official_style"
     ]
   }
 }
