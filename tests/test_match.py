@@ -91,6 +91,9 @@ def payload():
         ("fox ears", "identity"),
         ("pale skin", "identity"),
         ("detailed eyes", "quality"),
+        ("medium breast", "body"),
+        ("looking up", "camera"),
+        ("black eyeliner", "identity"),
     ],
 )
 def test_lookup_role(payload, tag, want):

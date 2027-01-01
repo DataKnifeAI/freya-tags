@@ -196,7 +196,10 @@
     "sneakers",
     "armlet",
     "headwear",
-    "headband"
+    "headband",
+    "leggings",
+    "mask",
+    "headgear"
   ],
   "not_garment_suffix": [
     "eyes",
@@ -293,7 +296,8 @@
     "plump",
     "flat",
     "round",
-    "toned"
+    "toned",
+    "thicc"
   ],
   "body_roots": [
     "breasts",
@@ -324,7 +328,10 @@
     "lips",
     "eyelashes",
     "eyebrows",
-    "whiskers"
+    "whiskers",
+    "flower",
+    "freckles",
+    "eyeliner"
   ],
   "setting_roots": [
     "background",
@@ -370,7 +377,11 @@
     "1 man": "1man",
     "official style": "official art",
     "eyecatching": "eye catching",
-    "eye-catching": "eye catching"
+    "eye-catching": "eye catching",
+    "medium breast": "medium breasts",
+    "vaginal sex": "vaginal",
+    "highly detailed": "very detailed",
+    "intricate detail": "intricate details"
   },
   "stamp_order": [
     "body",
@@ -398,7 +409,9 @@
     "light",
     "long",
     "short",
-    "smooth"
+    "smooth",
+    "thick",
+    "natural"
   ],
   "background_mods": [
     "simple",
@@ -433,6 +446,11 @@
     "eyes",
     "hair",
     "face"
+  ],
+  "looking_rel": [
+    "up",
+    "down",
+    "away"
   ],
   "by_role": {
     "outfit": [
@@ -532,7 +550,9 @@
       "gauntlets",
       "open hoodie",
       "open_hoodie",
-      "jewelry"
+      "jewelry",
+      "neck bell",
+      "neck_bell"
     ],
     "body": [
       "navel",
@@ -548,7 +568,13 @@
       "sweat",
       "curvy",
       "huge cock",
-      "huge_cock"
+      "huge_cock",
+      "skindentation",
+      "stomach bulge",
+      "stomach_bulge",
+      "saliva",
+      "natural breasts",
+      "natural_breasts"
     ],
     "camera": [
       "looking at viewer",
@@ -663,7 +689,16 @@
       "three quarter view",
       "three_quarter_view",
       "mouth focus",
-      "mouth_focus"
+      "mouth_focus",
+      "looking up",
+      "looking_up",
+      "motion blur",
+      "motion_blur",
+      "speech bubble",
+      "speech_bubble",
+      "expressionless",
+      "presenting",
+      "tongue"
     ],
     "act": [
       "kissing",
@@ -964,7 +999,18 @@
       "big lips",
       "big_lips",
       "blushing",
-      "blush"
+      "blush",
+      "female",
+      "freckles",
+      "size difference",
+      "size_difference",
+      "x hair ornament",
+      "x_hair_ornament",
+      "petite",
+      "v-shaped eyebrows",
+      "v-shaped_eyebrows",
+      "flower",
+      "thicc"
     ],
     "quality": [
       "masterpiece",
@@ -1028,7 +1074,17 @@
       "official_style",
       "highres",
       "official art",
-      "official_art"
+      "official_art",
+      "4k",
+      "highly detailed",
+      "highly_detailed",
+      "smooth quality",
+      "smooth_quality",
+      "intricate detail",
+      "intricate_detail",
+      "realistic",
+      "colorful",
+      "sidelighting"
     ]
   }
 }

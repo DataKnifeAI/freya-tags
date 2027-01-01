@@ -70,6 +70,11 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
             role = idx.get(d) or idx.get(d_under) or idx.get(d_space)
             if role:
                 return {"tag": raw, "role": role, "source": "alias"}
+            chained = dict(payload)
+            chained["aliases"] = {}
+            hit = lookup(d, chained)
+            if hit.get("role") and hit["role"] != "unknown":
+                return {"tag": raw, "role": hit["role"], "source": "alias"}
 
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
@@ -192,6 +197,16 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         _set(payload, "creature_parts") or {"ears", "tail"},
         "identity",
         "rule:creature_part",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        {"looking"},
+        _set(payload, "looking_rel"),
+        "camera",
+        "rule:looking_rel",
     )
     if hit:
         return hit

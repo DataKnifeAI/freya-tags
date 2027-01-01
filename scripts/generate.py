@@ -39,6 +39,7 @@ def main() -> None:
     creature_parts = json.loads((ROOT / "data" / "creature_parts.json").read_text())
     quality_mods = json.loads((ROOT / "data" / "quality_mods.json").read_text())
     quality_parts = json.loads((ROOT / "data" / "quality_parts.json").read_text())
+    looking_rel = json.loads((ROOT / "data" / "looking_rel.json").read_text())
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -110,6 +111,7 @@ def main() -> None:
         "creature_parts": creature_parts,
         "quality_mods": quality_mods,
         "quality_parts": quality_parts,
+        "looking_rel": looking_rel,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
