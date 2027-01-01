@@ -61,6 +61,8 @@ def main() -> None:
         "sex_mods",
         "region_mods",
         "region_parts",
+        "limb_mods",
+        "limb_tails",
     ]
     extra = {
         k: json.loads((ROOT / "data" / f"{k}.json").read_text()) for k in extra_keys

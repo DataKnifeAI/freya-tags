@@ -199,7 +199,27 @@
     "headband",
     "leggings",
     "mask",
-    "headgear"
+    "headgear",
+    "hairband",
+    "bowtie",
+    "apron",
+    "vest",
+    "bag",
+    "bracelet",
+    "frills",
+    "cap",
+    "capelet",
+    "heels",
+    "sandals",
+    "cardigan",
+    "turtleneck",
+    "sash",
+    "suit",
+    "bell",
+    "ring",
+    "ascot",
+    "headdress",
+    "legwear"
   ],
   "not_garment_suffix": [
     "eyes",
@@ -337,7 +357,13 @@
     "eyeliner",
     "earlobes",
     "bun",
-    "ornament"
+    "ornament",
+    "ahoge",
+    "wings",
+    "fang",
+    "halo",
+    "mole",
+    "teeth"
   ],
   "setting_roots": [
     "background",
@@ -420,13 +446,19 @@
     "natural",
     "antenna",
     "pointy",
-    "big"
+    "big",
+    "medium",
+    "multicolored",
+    "streaked",
+    "two-tone"
   ],
   "background_mods": [
     "simple",
     "detailed",
     "gradient",
-    "transparent"
+    "transparent",
+    "blurry",
+    "two-tone"
   ],
   "from_rel": [
     "behind",
@@ -441,7 +473,8 @@
     "horse",
     "bunny",
     "wolf",
-    "animal"
+    "animal",
+    "rabbit"
   ],
   "creature_parts": [
     "ears",
@@ -585,7 +618,9 @@
   ],
   "count_heads": [
     "male",
-    "males"
+    "males",
+    "solo",
+    "multiple"
   ],
   "count_tails": [
     "focus",
@@ -593,7 +628,8 @@
   ],
   "sky_mods": [
     "cloudy",
-    "starry"
+    "starry",
+    "night"
   ],
   "sex_mods": [
     "group",
@@ -606,6 +642,16 @@
   ],
   "region_parts": [
     "bulge"
+  ],
+  "limb_mods": [
+    "hand",
+    "arm",
+    "arms",
+    "hands",
+    "leg"
+  ],
+  "limb_tails": [
+    "up"
   ],
   "by_role": {
     "outfit": [
@@ -704,7 +750,9 @@
       "speech_bubble",
       "expressionless",
       "presenting",
-      "tongue"
+      "tongue",
+      "frown",
+      "tears"
     ],
     "act": [
       "kissing",
@@ -802,11 +850,14 @@
       "teasing",
       "naughty",
       "breast expansion",
-      "breast_expansion"
+      "breast_expansion",
+      "crying"
     ],
     "count": [
       "solo",
-      "male"
+      "male",
+      "no humans",
+      "no_humans"
     ],
     "setting": [
       "indoors",
@@ -897,7 +948,11 @@
       "spacecraft",
       "car",
       "sand",
-      "nature"
+      "nature",
+      "tree",
+      "plant",
+      "building",
+      "scenery"
     ],
     "identity": [
       "cyclops",
@@ -959,7 +1014,8 @@
       "4k",
       "realistic",
       "colorful",
-      "sidelighting"
+      "sidelighting",
+      "lowres"
     ]
   }
 }
