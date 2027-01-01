@@ -14,3 +14,33 @@ jobs:
     uses: DataKnifeAI/sunobe/.github/workflows/python.yml@main
     with:
       python_version: "3.12"
+
+  release:
+    needs: python
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cut patch GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch --tags origin
+          if git describe --exact-match --tags HEAD >/dev/null 2>&1; then
+            echo "HEAD already tagged $(git describe --exact-match --tags HEAD)"
+            exit 0
+          fi
+          latest=$(gh release list -R "$GITHUB_REPOSITORY" --limit 50 --json tagName,isLatest \
+            --jq '[.[] | select(.tagName | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | (map(select(.isLatest)) + .) | .[0].tagName // empty')
+          next=$(python3 scripts/next_release_tag.py "$latest")
+          if gh release view "$next" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $next already exists"
+            exit 0
+          fi
+          gh release create "$next" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$next" --generate-notes --latest
