@@ -61,6 +61,9 @@ def payload():
         ("rain", "setting"),
         ("cafe", "setting"),
         ("blue_sky", "setting"),
+        ("school", "setting"),
+        ("classroom", "setting"),
+        ("hallway", "setting"),
     ],
 )
 def test_lookup_role(payload, tag, want):

@@ -293,7 +293,10 @@
     "livingroom": "living room",
     "car": "car interior",
     "shower": "showering",
-    "taking a bath": "bathing"
+    "taking a bath": "bathing",
+    "school hallway": "hallway",
+    "class room": "classroom",
+    "at school": "school"
   },
   "by_role": {
     "outfit": [
@@ -646,6 +649,19 @@
       "waterfall",
       "garden",
       "library",
+      "school",
+      "classroom",
+      "hallway",
+      "locker room",
+      "locker_room",
+      "school rooftop",
+      "school_rooftop",
+      "cafeteria",
+      "lecture hall",
+      "lecture_hall",
+      "gym storeroom",
+      "gym_storeroom",
+      "poolside",
       "bar",
       "nightclub",
       "stage",

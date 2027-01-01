@@ -52,6 +52,8 @@ CASES = [
     ("on bed", "setting"),
     ("cafe", "setting"),
     ("blue_sky", "setting"),
+    ("school", "setting"),
+    ("classroom", "setting"),
 ]
 
 
