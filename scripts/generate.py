@@ -117,6 +117,7 @@ def main() -> None:
             "Last token in not_garment_suffix (eyes, hair, background, …) is not outfit.",
             "Else unknown. Request-conditional keep/drop is Freya's job, not this file.",
             "stamp_order is CLIP-front priority for kept tags. Unknown/user-ask stays first. Quality last (usually dropped).",
+            "adult_assumptions are generic-nude defaults (navel/nipples plus count genitals). Freya stamps them after nude unless the ask or negativePrompt cancels them.",
         ],
         "colors": colors,
         "garment_roots": garment_roots,
@@ -139,6 +140,9 @@ def main() -> None:
         "quality_mods": quality_mods,
         "quality_parts": quality_parts,
         "looking_rel": looking_rel,
+        "adult_assumptions": json.loads(
+            (ROOT / "data" / "adult_assumptions.json").read_text()
+        ),
         **extra,
         "by_role": compact,
     }
