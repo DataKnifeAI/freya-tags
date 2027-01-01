@@ -54,6 +54,17 @@ CASES = [
     ("blue_sky", "setting"),
     ("school", "setting"),
     ("classroom", "setting"),
+    ("official art", "quality"),
+    ("dramatic lighting", "quality"),
+    ("2d", "quality"),
+    ("mouth focus", "camera"),
+    ("nude", "act"),
+    ("school uniform", "outfit"),
+    ("pointy ears", "identity"),
+    ("gigantic breasts", "body"),
+    ("wide hips", "body"),
+    ("shiny skin", "identity"),
+    ("fox ears", "identity"),
 ]
 
 

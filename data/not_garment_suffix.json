@@ -5,5 +5,13 @@
   "sky",
   "skin",
   "archive",
-  "theme"
+  "theme",
+  "lighting",
+  "focus",
+  "pose",
+  "angle",
+  "view",
+  "quality",
+  "art",
+  "res"
 ]

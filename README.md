@@ -23,11 +23,15 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.
 | `{count}{subject}` | count | `1girl`, `2boys` |
 | `{key}_{value}` / `{key}-{value}` | quality | `score_9`, `source_anime` |
 | `{color}_{garment}` / `*_{garment}` | outfit | `red_shirt`, `fuchsia_shirt` |
-| `{size}_{figure}` | body | size + figure term |
+| `{size}_{figure}` | body | `wide hips`, `large breasts` |
+| `{appearance_mod}_{appearance}` | identity | `shiny skin`, `long hair` |
+| `{background_mod}_{setting}` | setting | `simple background` |
+| `from_{rel}` | camera | `from behind` |
+| `{creature}_{ears\|tail}` | identity | `fox ears` |
 | `{color}_{appearance}` | identity | `orange hair`, `black_eyes` |
 | `{color}_{setting}` | setting | `white background` |
 
-Last token `eyes` / `hair` / `skin` with a color is **identity**. Last token `background` or `sky` with a color is **setting** (`blue sky`). `act` is what people are doing (kiss, a position). `setting` is place / time / weather (no named IP). `aliases` map spoken forms (`smirking`, `blowjob`) onto matrix terms. Unknown if nothing matches. Do not invent a role.
+Last token `eyes` / `hair` / `skin` with a color is **identity**. Last token `background` or `sky` with a color is **setting** (`blue sky`). `act` is what people are doing (kiss, a position). `setting` is place / time / weather (no named IP). `aliases` map spoken forms (`smirking`) onto matrix terms. `stamp_order` is CLIP-front priority for **kept** tags (ask/unknown first, then body, count, identity, act, camera, outfit, setting, quality last). Unknown if nothing matches. Do not invent a role.
 
 License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). A green push to `main` cuts the next patch GitHub Release (`releases/latest`) so Freya can pin a frozen `dist` file. No Harbor image.
 
