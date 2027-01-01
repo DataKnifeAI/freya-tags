@@ -82,6 +82,7 @@ def payload():
         ("arched back", "camera"),
         ("eye catching", "quality"),
         ("closeup", "camera"),
+        ("close-up", "camera"),
         ("hi res", "quality"),
     ],
 )

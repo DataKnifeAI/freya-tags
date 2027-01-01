@@ -65,9 +65,11 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     if dest:
         d = str(dest).strip().lower()
         if d and d != raw:
-            hit = lookup(d, payload)
-            if hit.get("role") and hit["role"] != "unknown":
-                return {"tag": raw, "role": hit["role"], "source": "alias"}
+            d_under = _norm(d)
+            d_space = d.replace("_", " ")
+            role = idx.get(d) or idx.get(d_under) or idx.get(d_space)
+            if role:
+                return {"tag": raw, "role": role, "source": "alias"}
 
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")

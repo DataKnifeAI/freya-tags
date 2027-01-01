@@ -531,11 +531,8 @@
       "from below",
       "from_below",
       "pov",
-      "close-up",
       "portrait",
       "profile",
-      "three quarter view",
-      "three_quarter_view",
       "over the shoulder",
       "over_the_shoulder",
       "eye contact",
@@ -563,8 +560,6 @@
       "ass_focus",
       "foot focus",
       "foot_focus",
-      "mouth focus",
-      "mouth_focus",
       "front view",
       "front_view",
       "halfbody portrait",
@@ -602,7 +597,12 @@
       "arched back",
       "arched_back",
       "drooling",
-      "fullbody"
+      "fullbody",
+      "close-up",
+      "three quarter view",
+      "three_quarter_view",
+      "mouth focus",
+      "mouth_focus"
     ],
     "act": [
       "kissing",
@@ -855,7 +855,6 @@
       "short hair",
       "short_hair",
       "lips",
-      "blush",
       "bangs",
       "braid",
       "twintails",
@@ -945,7 +944,8 @@
       "ear_piercing",
       "big lips",
       "big_lips",
-      "blushing"
+      "blushing",
+      "blush"
     ],
     "quality": [
       "masterpiece",
@@ -960,7 +960,6 @@
       "jpeg artifacts",
       "jpeg_artifacts",
       "absurdres",
-      "highres",
       "newest",
       "very aesthetic",
       "very_aesthetic",
@@ -981,8 +980,6 @@
       "anime coloring",
       "anime_coloring",
       "2d",
-      "official art",
-      "official_art",
       "cinematic lighting",
       "cinematic_lighting",
       "volumetric lighting",
@@ -1015,7 +1012,10 @@
       "eye catching",
       "eye_catching",
       "official style",
-      "official_style"
+      "official_style",
+      "highres",
+      "official art",
+      "official_art"
     ]
   }
 }

@@ -126,10 +126,8 @@
     "looking at another",
     "from below",
     "pov",
-    "close-up",
     "portrait",
     "profile",
-    "three quarter view",
     "over the shoulder",
     "eye contact",
     "ahegao",
@@ -145,7 +143,6 @@
     "facing viewer",
     "ass focus",
     "foot focus",
-    "mouth focus",
     "front view",
     "halfbody portrait",
     "three-quarter view",
@@ -169,7 +166,10 @@
     "wink",
     "arched back",
     "drooling",
-    "fullbody"
+    "fullbody",
+    "close-up",
+    "three quarter view",
+    "mouth focus"
   ],
   "act": [
     "kissing",
@@ -371,7 +371,6 @@
     "long hair",
     "short hair",
     "lips",
-    "blush",
     "bangs",
     "braid",
     "twintails",
@@ -424,7 +423,8 @@
     "tail",
     "ear piercing",
     "big lips",
-    "blushing"
+    "blushing",
+    "blush"
   ],
   "quality": [
     "masterpiece",
@@ -434,7 +434,6 @@
     "low quality",
     "jpeg artifacts",
     "absurdres",
-    "highres",
     "newest",
     "very aesthetic",
     "anime screencap",
@@ -447,7 +446,6 @@
     "intricate details",
     "anime coloring",
     "2d",
-    "official art",
     "cinematic lighting",
     "volumetric lighting",
     "dramatic lighting",
@@ -467,6 +465,8 @@
     "detailed face",
     "detailed hair",
     "eye catching",
-    "official style"
+    "official style",
+    "highres",
+    "official art"
   ]
 }
