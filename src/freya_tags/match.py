@@ -210,6 +210,66 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     )
     if hit:
         return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "face_state_mods"),
+        _set(payload, "face_state_parts"),
+        "camera",
+        "rule:face_state",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "camera_mods"),
+        _set(payload, "camera_tails"),
+        "camera",
+        "rule:camera_mod_tail",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "quality_heads"),
+        _set(payload, "quality_tails"),
+        "quality",
+        "rule:quality_head_tail",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "style_mods"),
+        _set(payload, "style_parts"),
+        "identity",
+        "rule:style_part",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        {"hair"},
+        _set(payload, "hair_suffixes"),
+        "identity",
+        "rule:hair_suffix",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "mark_mods"),
+        _set(payload, "mark_parts"),
+        "identity",
+        "rule:mark",
+    )
+    if hit:
+        return hit
     return {"tag": raw, "role": "unknown", "source": "miss"}
 
 

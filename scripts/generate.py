@@ -40,6 +40,22 @@ def main() -> None:
     quality_mods = json.loads((ROOT / "data" / "quality_mods.json").read_text())
     quality_parts = json.loads((ROOT / "data" / "quality_parts.json").read_text())
     looking_rel = json.loads((ROOT / "data" / "looking_rel.json").read_text())
+    extra_keys = [
+        "face_state_mods",
+        "face_state_parts",
+        "camera_mods",
+        "camera_tails",
+        "quality_heads",
+        "quality_tails",
+        "style_mods",
+        "style_parts",
+        "hair_suffixes",
+        "mark_mods",
+        "mark_parts",
+    ]
+    extra = {
+        k: json.loads((ROOT / "data" / f"{k}.json").read_text()) for k in extra_keys
+    }
     compact: dict[str, list[str]] = {}
     for role, names in by_role.items():
         acc: list[str] = []
@@ -112,6 +128,7 @@ def main() -> None:
         "quality_mods": quality_mods,
         "quality_parts": quality_parts,
         "looking_rel": looking_rel,
+        **extra,
         "by_role": compact,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
