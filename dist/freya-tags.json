@@ -100,7 +100,8 @@
     "Last token after _ or - is a garment_root \u2192 outfit.",
     "Last token in not_garment_suffix (eyes, hair, background, \u2026) is not outfit.",
     "Else unknown. Request-conditional keep/drop is Freya's job, not this file.",
-    "stamp_order is CLIP-front priority for kept tags. Unknown/user-ask stays first. Quality last (usually dropped)."
+    "stamp_order is CLIP-front priority for kept tags. Unknown/user-ask stays first. Quality last (usually dropped).",
+    "adult_assumptions are generic-nude defaults (navel/nipples plus count genitals). Freya stamps them after nude unless the ask or negativePrompt cancels them."
   ],
   "colors": [
     "red",
@@ -494,6 +495,18 @@
     "down",
     "away"
   ],
+  "adult_assumptions": {
+    "always": [
+      "navel",
+      "nipples"
+    ],
+    "girl": [
+      "pussy"
+    ],
+    "boy": [
+      "penis"
+    ]
+  },
   "face_state_mods": [
     "open",
     "closed",

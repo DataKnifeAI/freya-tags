@@ -87,6 +87,12 @@ def main() -> int:
         if got == "unknown":
             bad += 1
         print(f"{mark:4} alias {src!r} -> {dst!r} → {got}")
+    assume = payload.get("adult_assumptions") or {}
+    if "navel" not in (assume.get("always") or []):
+        print("FAIL adult_assumptions.always missing navel")
+        bad += 1
+    else:
+        print("ok   adult_assumptions")
     return 1 if bad else 0
 
 
