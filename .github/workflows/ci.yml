@@ -14,3 +14,42 @@ jobs:
     uses: DataKnifeAI/sunobe/.github/workflows/python.yml@main
     with:
       python_version: "3.12"
+
+  release:
+    needs: python
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: freya-tags-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cut patch GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch --tags origin
+          if git describe --exact-match --tags HEAD >/dev/null 2>&1; then
+            echo "HEAD already tagged $(git describe --exact-match --tags HEAD)"
+            exit 0
+          fi
+          latest=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tagName 2>/dev/null || true)
+          next=$(python3 scripts/next_release_tag.py "$latest")
+          n=0
+          while git rev-parse -q --verify "refs/tags/${next}" >/dev/null \
+            || gh release view "$next" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; do
+            n=$((n + 1))
+            if [ "$n" -gt 20 ]; then
+              echo "could not find a free patch tag after $next"
+              exit 1
+            fi
+            echo "tag or release $next exists, bump"
+            next=$(python3 scripts/next_release_tag.py "$next")
+          done
+          gh release create "$next" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$next" --generate-notes --latest

@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/DataKnifeAI/freya-tags/v0.1.0/dist/freya-tags.
 
 Last token `eyes` / `hair` / `skin` with a color is **identity**. Last token `background` with a color is **setting**. `aliases` map spoken forms (`smirking`) onto matrix terms. Unknown if nothing matches. Do not invent a role.
 
-License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). No Harbor image.
+License: Apache-2.0. CI: sunobe `python.yml` (ruff + pytest). A green push to `main` cuts the next patch GitHub Release (`releases/latest`) so Freya can pin a frozen `dist` file. Live api still falls back to `main/dist` if GitHub’s release API misses. No Harbor image.
 
 ```
 python3 scripts/generate.py
