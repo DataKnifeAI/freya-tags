@@ -60,6 +60,15 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     if spaced in idx:
         return {"tag": raw, "role": idx[spaced], "source": "by_role"}
 
+    aliases = payload.get("aliases") or {}
+    dest = aliases.get(raw) or aliases.get(unders) or aliases.get(spaced)
+    if dest:
+        d = str(dest).strip().lower()
+        if d and d != raw:
+            hit = lookup(d, payload)
+            if hit.get("role") and hit["role"] != "unknown":
+                return {"tag": raw, "role": hit["role"], "source": "alias"}
+
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
     for count in counts:

@@ -81,6 +81,8 @@ def payload():
         ("official style", "quality"),
         ("arched back", "camera"),
         ("eye catching", "quality"),
+        ("closeup", "camera"),
+        ("hi res", "quality"),
     ],
 )
 def test_lookup_role(payload, tag, want):

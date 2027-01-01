@@ -264,9 +264,7 @@
     "v2",
     "v3",
     "xl",
-    "sdxl",
-    "2d",
-    "3d"
+    "sdxl"
   ],
   "sizes": [
     "large",
@@ -291,12 +289,9 @@
     "thighs",
     "waist",
     "ass",
-    "cock",
-    "penis",
     "nipples",
     "areolas",
-    "butt",
-    "lips"
+    "butt"
   ],
   "appearance_roots": [
     "hair",
@@ -318,8 +313,7 @@
   ],
   "setting_roots": [
     "background",
-    "sky",
-    "lighting"
+    "sky"
   ],
   "aliases": {
     "smirking": "smirk",
@@ -358,7 +352,6 @@
     "official artwork": "official art",
     "completely naked": "completely nude",
     "fullbody": "full body",
-    "full body": "full body",
     "1 man": "1man",
     "official style": "official art",
     "eyecatching": "eye catching",
@@ -484,7 +477,9 @@
       "narrow waist",
       "narrow_waist",
       "shiny skin",
-      "shiny_skin"
+      "shiny_skin",
+      "huge cock",
+      "huge_cock"
     ],
     "camera": [
       "looking at viewer",
@@ -570,9 +565,6 @@
       "foot_focus",
       "mouth focus",
       "mouth_focus",
-      "close up",
-      "close_up",
-      "closeup",
       "front view",
       "front_view",
       "halfbody portrait",
@@ -734,7 +726,6 @@
       "male_focus",
       "males only",
       "males_only",
-      "female",
       "male",
       "1man",
       "1 man",
@@ -848,8 +839,7 @@
       "transparent background",
       "transparent_background",
       "black background",
-      "black_background",
-      "inside"
+      "black_background"
     ],
     "identity": [
       "cyclops",
@@ -1018,9 +1008,6 @@
       "cute",
       "motion lines",
       "motion_lines",
-      "very awa",
-      "very_awa",
-      "break",
       "detailed face",
       "detailed_face",
       "detailed hair",
