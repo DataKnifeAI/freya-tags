@@ -89,8 +89,12 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     counts = sorted(_set(payload, "counts"), key=len, reverse=True)
     subjects = _set(payload, "subjects") or _set(payload, "count_nouns")
     for count in counts:
-        if unders.startswith(count) and unders[len(count) :] in subjects:
-            return {"tag": raw, "role": "count", "source": "rule:count_subject"}
+        if unders.startswith(count):
+            rest = unders[len(count) :]
+            if rest.startswith("_"):
+                rest = rest[1:]
+            if rest in subjects:
+                return {"tag": raw, "role": "count", "source": "rule:count_subject"}
 
     keys = _set(payload, "keys") or _set(payload, "controls")
     values = _set(payload, "values") or _set(payload, "versions")
@@ -347,6 +351,16 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
         _set(payload, "region_parts"),
         "body",
         "rule:region",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "limb_mods"),
+        _set(payload, "limb_tails"),
+        "camera",
+        "rule:limb_up",
     )
     if hit:
         return hit

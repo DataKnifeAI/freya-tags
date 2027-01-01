@@ -67,7 +67,9 @@
     "speech bubble",
     "expressionless",
     "presenting",
-    "tongue"
+    "tongue",
+    "frown",
+    "tears"
   ],
   "act": [
     "kissing",
@@ -143,11 +145,13 @@
     "aroused",
     "teasing",
     "naughty",
-    "breast expansion"
+    "breast expansion",
+    "crying"
   ],
   "count": [
     "solo",
-    "male"
+    "male",
+    "no humans"
   ],
   "setting": [
     "indoors",
@@ -230,7 +234,11 @@
     "spacecraft",
     "car",
     "sand",
-    "nature"
+    "nature",
+    "tree",
+    "plant",
+    "building",
+    "scenery"
   ],
   "identity": [
     "cyclops",
@@ -282,6 +290,7 @@
     "4k",
     "realistic",
     "colorful",
-    "sidelighting"
+    "sidelighting",
+    "lowres"
   ]
 }

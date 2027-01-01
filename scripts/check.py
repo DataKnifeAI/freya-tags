@@ -65,6 +65,9 @@ CASES = [
     ("wide hips", "body"),
     ("shiny skin", "identity"),
     ("fox ears", "identity"),
+    ("multiple girls", "count"),
+    ("black vest", "outfit"),
+    ("ahoge", "identity"),
 ]
 
 
