@@ -51,7 +51,27 @@ def payload():
         ("kissing", "act"),
         ("sex", "act"),
         ("on back", "act"),
+        ("missionary", "act"),
+        ("doggystyle", "act"),
+        ("cowgirl position", "act"),
+        ("fellatio", "act"),
+        ("forest", "setting"),
+        ("on bed", "setting"),
+        ("starry sky", "setting"),
+        ("rain", "setting"),
+        ("cafe", "setting"),
+        ("blue_sky", "setting"),
+        ("school", "setting"),
+        ("classroom", "setting"),
+        ("hallway", "setting"),
     ],
 )
 def test_lookup_role(payload, tag, want):
     assert lookup(tag, payload)["role"] == want
+
+
+def test_alias_targets_are_in_by_role(payload):
+    aliases = payload.get("aliases") or {}
+    for src, dst in aliases.items():
+        role = lookup(dst, payload)["role"]
+        assert role != "unknown", f"{src!r} -> {dst!r} is unknown"
