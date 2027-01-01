@@ -270,6 +270,76 @@ def lookup(tag: str, payload: dict[str, Any]) -> dict[str, str]:
     )
     if hit:
         return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "expression_mods"),
+        _set(payload, "expression_parts"),
+        "camera",
+        "rule:expression",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "nipple_mods"),
+        {"nipples", "areolae"},
+        "body",
+        "rule:nipple_state",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "count_heads"),
+        _set(payload, "count_tails"),
+        "count",
+        "rule:count_head_tail",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "sky_mods"),
+        {"sky"},
+        "setting",
+        "rule:sky_mod",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "sex_mods"),
+        {"sex"},
+        "act",
+        "rule:sex_mod",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        {"completely"},
+        {"nude"},
+        "act",
+        "rule:completely_nude",
+    )
+    if hit:
+        return hit
+    hit = _two_word(
+        raw,
+        unders,
+        _set(payload, "region_mods"),
+        _set(payload, "region_parts"),
+        "body",
+        "rule:region",
+    )
+    if hit:
+        return hit
     return {"tag": raw, "role": "unknown", "source": "miss"}
 
 

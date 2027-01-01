@@ -297,7 +297,8 @@
     "flat",
     "round",
     "toned",
-    "thicc"
+    "thicc",
+    "natural"
   ],
   "body_roots": [
     "breasts",
@@ -310,7 +311,9 @@
     "ass",
     "nipples",
     "areolas",
-    "butt"
+    "butt",
+    "cock",
+    "bulge"
   ],
   "appearance_roots": [
     "hair",
@@ -480,7 +483,10 @@
     "foot",
     "naughty",
     "three-quarter",
-    "halfbody"
+    "halfbody",
+    "full",
+    "upper",
+    "motion"
   ],
   "camera_tails": [
     "view",
@@ -489,7 +495,10 @@
     "shot",
     "focus",
     "pose",
-    "portrait"
+    "portrait",
+    "body",
+    "blur",
+    "lines"
   ],
   "quality_heads": [
     "best",
@@ -505,7 +514,10 @@
     "volumetric",
     "dramatic",
     "official",
-    "anime"
+    "anime",
+    "beautiful",
+    "flat",
+    "jpeg"
   ],
   "quality_tails": [
     "quality",
@@ -518,7 +530,10 @@
     "res",
     "coloring",
     "screencap",
-    "screenshot"
+    "screenshot",
+    "color",
+    "face",
+    "artifacts"
   ],
   "style_mods": [
     "french",
@@ -552,6 +567,45 @@
     "jewel",
     "mark",
     "markings"
+  ],
+  "expression_mods": [
+    "light",
+    "slight",
+    "wide",
+    "big"
+  ],
+  "expression_parts": [
+    "smile",
+    "smirk",
+    "grin"
+  ],
+  "nipple_mods": [
+    "covered",
+    "erect"
+  ],
+  "count_heads": [
+    "male",
+    "males"
+  ],
+  "count_tails": [
+    "focus",
+    "only"
+  ],
+  "sky_mods": [
+    "cloudy",
+    "starry"
+  ],
+  "sex_mods": [
+    "group",
+    "standing",
+    "clothed",
+    "after"
+  ],
+  "region_mods": [
+    "stomach"
+  ],
+  "region_parts": [
+    "bulge"
   ],
   "by_role": {
     "outfit": [
@@ -642,22 +696,12 @@
       "ass",
       "sweat",
       "curvy",
-      "huge cock",
-      "huge_cock",
       "skindentation",
-      "stomach bulge",
-      "stomach_bulge",
-      "saliva",
-      "natural breasts",
-      "natural_breasts"
+      "saliva"
     ],
     "camera": [
       "looking at viewer",
       "looking_at_viewer",
-      "full body",
-      "full_body",
-      "upper body",
-      "upper_body",
       "sitting",
       "standing",
       "smile",
@@ -667,8 +711,6 @@
       "arms_at_sides",
       "leaning forward",
       "leaning_forward",
-      "dutch angle",
-      "dutch_angle",
       "on knees",
       "on_knees",
       "hands behind head",
@@ -711,8 +753,6 @@
       "one hand on hips",
       "one_hand_on_hips",
       "squatting",
-      "light smile",
-      "light_smile",
       "happy",
       "embarrassed",
       "shy",
@@ -725,14 +765,11 @@
       "arched back",
       "arched_back",
       "drooling",
-      "fullbody",
       "close-up",
       "three quarter view",
       "three_quarter_view",
       "looking up",
       "looking_up",
-      "motion blur",
-      "motion_blur",
       "speech bubble",
       "speech_bubble",
       "expressionless",
@@ -774,14 +811,6 @@
       "reverse_cowgirl_position",
       "spooning",
       "threesome",
-      "group sex",
-      "group_sex",
-      "standing sex",
-      "standing_sex",
-      "clothed sex",
-      "clothed_sex",
-      "after sex",
-      "after_sex",
       "ejaculation",
       "orgasm",
       "mating press",
@@ -831,18 +860,12 @@
       "sitting_on_face",
       "nude",
       "naked",
-      "completely nude",
-      "completely_nude",
       "pussy",
       "penis",
       "cum",
       "anus",
       "erection",
       "uncensored",
-      "covered nipples",
-      "covered_nipples",
-      "erect nipples",
-      "erect_nipples",
       "breast out",
       "breast_out",
       "aroused",
@@ -857,10 +880,6 @@
       "1boy",
       "2girls",
       "2boys",
-      "male focus",
-      "male_focus",
-      "males only",
-      "males_only",
       "male",
       "1man",
       "1 man",
@@ -900,10 +919,6 @@
       "evening",
       "day",
       "sky",
-      "cloudy sky",
-      "cloudy_sky",
-      "starry sky",
-      "starry_sky",
       "moon",
       "stars",
       "cloud",
@@ -1013,30 +1028,21 @@
     ],
     "quality": [
       "masterpiece",
-      "jpeg artifacts",
-      "jpeg_artifacts",
       "absurdres",
       "newest",
       "8k",
-      "ultra-detailed",
       "intricate details",
       "intricate_details",
       "2d",
-      "flat color",
-      "flat_color",
       "screencap",
       "cartoon",
       "cinematic",
       "aesthetic",
-      "beautiful face",
-      "beautiful_face",
       "hi res",
       "hi_res",
       "detailed",
       "parody",
       "cute",
-      "motion lines",
-      "motion_lines",
       "eye catching",
       "eye_catching",
       "highres",
